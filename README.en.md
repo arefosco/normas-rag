@@ -1,0 +1,75 @@
+# Normas RAG: technical-standards search for AI agents
+
+[🇧🇷 Português](README.md) · 🇺🇸 English
+
+```text
+$ ./normas.py buscar "largura saída de emergência"
+### NPT 012, item 6.1.6 (p. 7)
+NPT 012 > 6 SAÍDAS (NORMAIS E DE EMERGÊNCIA) > 6.1 Generalidades
+6.1.6 As circulações não podem sofrer estreitamento em sua «largura», no sentido da «saída» do recinto, ...
+```
+
+## Business problem
+
+At an engineering firm, every project must cite the **exact clause** of technical standards (Brazilian ABNT NBR, fire-department codes, laws and manuals), spread across hundreds of PDFs. Manual lookup is slow, and an LLM on its own makes up clauses. This tool gives AI agents (and people) a search that returns **standard, clause, page and verbatim text**, so every citation can be checked.
+
+## Data and license
+
+- **The document collection is not included.** ABNT and similar standards are copyrighted. The repository ships code only; each user points `NORMAS_RAIZ` at their own PDF collection.
+- The local index behind the numbers below covers **280 documents** and **31,979 chunks**.
+- Code released under the [MIT license](LICENSE).
+
+## Approach
+
+1. **Ingestion** (`normas.py ingest`): reads PDFs with PyMuPDF, infers standard, year and discipline from file and folder names, and **chunks by numbered clause** (6.1.6, Art. 12...) instead of fixed-size blocks, so each hit is a citable unit. Ingestion is incremental: only new or changed files are reprocessed (by SHA-1 hash).
+2. **Index:** SQLite FTS5 with accent folding, plus filters for discipline, scope and validity (revoked standards are hidden by default).
+3. **Editable catalog** (`catalogo.yaml`, generated): manual metadata fixes (standard, year, validity, "superseded by") apply on the next ingestion.
+4. **MCP server** (`normas.py serve`): exposes `buscar_norma` (search) and `ler_item` (read clause) so LLM agents such as Claude can query and cite standards while they work.
+5. **Evaluation** (`normas.py eval`): measures top-5 hit rate (hit@5) on questions with known correct standard and clause (`perguntas.yaml`).
+6. **Collection hygiene** (`acervo.py`): normalizes file names and finds exact and near duplicates. It writes a CSV plan first and supports undo.
+
+## Results
+
+| Metric | Value |
+|---|---|
+| Indexed documents | 280 |
+| Indexed chunks (clauses) | 31,979 |
+| hit@5 on the evaluation set | **8/8 (100%)** |
+| Chunking and metadata-inference self-test | ok |
+
+> The evaluation set is still small (8 questions). See the limitations.
+
+## How to run
+
+Requirements: Python 3.11+ and [uv](https://docs.astral.sh/uv/). `uv` installs the dependencies declared in each script's header.
+
+```bash
+export NORMAS_RAIZ="/path/to/standards/folder"   # required for ingest and acervo.py
+./normas.py teste                                 # self-test (no collection needed)
+./normas.py ingest                                # builds normas.db and catalogo.yaml
+./normas.py buscar "critério de nega para estacas" -d estrutural
+./normas.py item "NBR 6122" 7.4.2 --ano 2010
+./normas.py eval                                  # hit@5 on perguntas.yaml
+./normas.py serve                                 # MCP server (stdio)
+```
+
+To use the index from an MCP client (for example, Claude Code):
+
+```json
+{ "mcpServers": { "normas": { "command": "/path/normas-rag/normas.py", "args": ["serve"] } } }
+```
+
+Tested in December 2026: `teste`, `buscar`, `eval`, and the error message from `ingest` without `NORMAS_RAIZ`.
+
+## Limitations
+
+- **The evaluation set is small:** only 8 questions, generated from clause titles. The goal is 50 to 100 real project questions. The 100% figure should not be read as general accuracy.
+- **Search is lexical only (FTS5),** with no embeddings: synonyms and loose paraphrases may be missed.
+- Scanned PDFs need OCR before ingestion, and the OCR step is not in this repository.
+- Metadata inference relies on reasonably consistent file names (`acervo.py` helps with that).
+
+## Next steps
+
+- Grow `perguntas.yaml` with real questions and also report MRR.
+- Hybrid search (FTS5 + embeddings) with reranking.
+- Add the OCR step to the pipeline.

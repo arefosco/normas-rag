@@ -1,0 +1,33 @@
+# Conjunto de avaliação do índice (./normas.py eval mede hit@5).
+# Meta: 50–100 perguntas reais dos projetos, com norma + item corretos conferidos por você.
+# As abaixo foram geradas a partir dos títulos dos itens indexados — REVISAR e ampliar.
+# Campos: pergunta, norma (como aparece no catálogo), item (ou "Art. N"), disciplina (opcional).
+- pergunta: como dimensionar a largura das saídas de emergência pela população
+  norma: NPT 011
+  item: "5.4"
+  disciplina: incendio
+- pergunta: critério de nega para estacas cravadas
+  norma: NBR 6122
+  item: "9.2.2.4"
+  disciplina: estrutural
+- pergunta: densificação do solo como melhoria do terreno de fundação
+  norma: NBR 6122
+  item: "8.5.2"
+  disciplina: estrutural
+- pergunta: quando exigir ensaio de adensamento na investigação geotécnica
+  norma: NBR 6122
+  item: "4.6.4"
+  disciplina: estrutural
+- pergunta: compartimentação e paredes divisórias entre unidades autônomas
+  norma: NPT 008
+  item: "5.7"
+  disciplina: incendio
+- pergunta: proprietário pode delegar a gestão da manutenção da edificação
+  norma: NBR 5674
+  item: "5.3"
+- pergunta: pré-análise do projeto a pedido do profissional ou proprietário em Toledo
+  norma: CODIGO DE OBRAS TOLEDO
+  item: "Art. 6"
+- pergunta: substituir projeto depois de licenciada a obra
+  norma: CODIGO DE OBRAS TOLEDO
+  item: "Art. 19"

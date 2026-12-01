@@ -1,0 +1,6 @@
+normas.db*
+catalogo.yaml*
+acervo-*.csv
+*.log
+ocr/
+__pycache__/
