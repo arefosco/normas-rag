@@ -8,7 +8,7 @@
 uso:
   ./normas.py ingest                         indexa/atualiza (incremental) e regrava catalogo.yaml
   ./normas.py buscar "pergunta" [-d disciplina] [-a abrangencia] [--revogadas]
-  ./normas.py item "NBR 6122" 7.4.2 [--ano 2010]
+  ./normas.py item "NBR 6122" 9.2.2.1 [--ano 2010]
   ./normas.py eval                           hit@5 das perguntas em perguntas.yaml
   ./normas.py serve                          servidor MCP (stdio): buscar_norma, ler_item
   ./normas.py teste                          autoteste do chunking/inferência
@@ -649,7 +649,7 @@ def servir():
 
     @mcp.tool()
     def ler_item(norma: str, item: str, ano: int | None = None) -> str:
-        """Texto integral de um item (e subitens) de uma norma, ex. norma='NBR 6122', item='7.4.2';
+        """Texto integral de um item (e subitens) de uma norma, ex. norma='NBR 6122', item='9.2.2.1';
         para leis, item='Art. 12'. Sem ano, usa a versão vigente mais recente."""
         return ler(norma, item, ano, c)
 

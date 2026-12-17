@@ -50,7 +50,7 @@ export NORMAS_RAIZ="/caminho/para/pasta/de/normas"   # obrigatória para ingest 
 ./normas.py teste                                     # autoteste (não precisa de acervo)
 ./normas.py ingest                                    # cria normas.db e catalogo.yaml
 ./normas.py buscar "critério de nega para estacas" -d estrutural
-./normas.py item "NBR 6122" 7.4.2 --ano 2010
+./normas.py item "NBR 6122" 9.2.2.1 --ano 2010
 ./normas.py eval                                      # hit@5 em perguntas.yaml
 ./normas.py serve                                     # servidor MCP (stdio)
 ```
@@ -77,6 +77,8 @@ docker run -i --rm -v "$PWD/dados:/data:ro" normas-rag serve
 docker run --rm -v "/caminho/das/normas:/acervo:ro" -v "$PWD/dados:/data" \
   -e NORMAS_RAIZ=/acervo normas-rag ingest
 ```
+
+Testado em 17/12/2026 no Windows 11 (Docker Desktop 29.10, WSL2) com o acervo real: 283 arquivos, 263 PDFs indexados (21 deles via OCR), 3 PDFs escaneados sem texto aproveitável (`ocr_pendente`), 17 arquivos não PDF ignorados, 27.637 trechos e hit@5 de 8/8 no `perguntas.yaml`. O servidor MCP respondeu a `initialize`, `tools/list` e `ler_item` via stdio.
 
 Cliente MCP apontando para o container:
 

@@ -50,7 +50,7 @@ export NORMAS_RAIZ="/path/to/standards/folder"   # required for ingest and acerv
 ./normas.py teste                                 # self-test (no collection needed)
 ./normas.py ingest                                # builds normas.db and catalogo.yaml
 ./normas.py buscar "critério de nega para estacas" -d estrutural
-./normas.py item "NBR 6122" 7.4.2 --ano 2010
+./normas.py item "NBR 6122" 9.2.2.1 --ano 2010
 ./normas.py eval                                  # hit@5 on perguntas.yaml
 ./normas.py serve                                 # MCP server (stdio)
 ```
@@ -77,6 +77,8 @@ docker run -i --rm -v "$PWD/dados:/data:ro" normas-rag serve
 docker run --rm -v "/path/to/standards:/acervo:ro" -v "$PWD/dados:/data" \
   -e NORMAS_RAIZ=/acervo normas-rag ingest
 ```
+
+Tested on 2026-12-17 on Windows 11 (Docker Desktop 29.10, WSL2) with the real collection: 283 files, 263 PDFs indexed (21 via OCR), 3 scanned PDFs with no usable text (`ocr_pendente`), 17 non-PDF files skipped, 27,637 chunks, and hit@5 of 8/8 on `perguntas.yaml`. The MCP server answered `initialize`, `tools/list` and `ler_item` over stdio.
 
 MCP client pointing to the container:
 
