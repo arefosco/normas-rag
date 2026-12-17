@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+tests
+normas.db*
+catalogo.yaml*
+acervo-*.csv
+ocr/
+*.log
+*.md
