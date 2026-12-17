@@ -17,6 +17,7 @@ Pastas não mudam. Duplicado = mesmo conteúdo (sha1) ou quase (mesmo texto / �
 nome/pasta mais informativos. Mesma norma e ano com conteúdo diferente: fica a versão mais atual
 (data interna do PDF); empate -> a maior (páginas, bytes).
 """
+
 import csv
 import hashlib
 import re
@@ -35,42 +36,109 @@ PLANO = N.BASE / "acervo-plano.csv"
 LOG = N.BASE / "acervo-log.csv"
 
 # nomes que perderam letras acentuadas em algum download, ou vieram colados
-CONSERTOS = {"Fundaes": "Fundações", "fundao": "fundação", "Fundae": "Fundação", "Arajo": "Araújo",
-             "Metlicas": "Metálicas", "Tcnica": "Técnica", "Solicitaes": "Solicitações", "Pricles": "Péricles",
-             "Jos ": "José ", "Srgio": "Sérgio", "Fora Cortante": "Força Cortante", "Clculo": "Cálculo",
-             "Bsica": "Básica", "Grfico": "Gráfico", "Gerias": "Gerais", "classifcação": "classificação",
-             "amostragems": "amostragem", "OrientacaTecnica": "Orientação Técnica ",
-             "OrientacaoTecnica": "Orientação Técnica ", "Orientaca ": "Orientação ", "Orientacao": "Orientação",
-             "Hidrosanitários": "Hidrossanitários", "Avaliacao": "Avaliação", "Execucao": "Execução",
-             "execucao": "execução", "Fundacoes": "Fundações", "instalacoes": "instalações",
-             "aguas": "águas", "residuos": "resíduos", "lixiviacao": "lixiviação",
-             "Iluminacaodeemergencia": "Iluminação de emergência", "Iluminacao": "Iluminação",
-             "Definicaodealtura": "Definição de altura",
-             "Pontodeencontrocomoareaderefugio": "Ponto de encontro como área de refúgio",
-             "VeiculosEletricos": "Veículos elétricos", "Paineisfotovoltaicosegruposgeradoresdeenergia":
-             "Painéis fotovoltaicos e grupos geradores de energia",
-             "Medidadesegurancanaoobrigatoriaadicional": "Medida de segurança não obrigatória adicional",
-             "guardaCorpoEcorrimao": "guarda-corpo e corrimão", "Vazaosistematipo": "Vazão sistema tipo ",
-             "ExigenciadePTPID": "Exigência de PTPID", "ProcedimentosCMAR": "Procedimentos CMAR",
-             "Pavimentacao": "Pavimentação", "manutencao": "manutenção", "edificacoes": "edificações",
-             "seguranca": "segurança", "saidas": "saídas", "emergencia": "emergência",
-             "Iluminaao": "Iluminância", "representaao": "representação", "enquadramentolotericas":
-             "enquadramento de lotéricas", "compartimentacao": "compartimentação", "Plantao Tecnico": "Plantão técnico",
-             "Separacao": "Separação", "Resistencia": "Resistência", "incendio": "incêndio", "fiscalizacao": "fiscalização",
-             "funcao": "função", "ceramicos": "cerâmicos", "apresentacao": "apresentação", "sanitarios": "sanitários",
-             "analise": "análise", "Analise": "Análise", "ambito": "âmbito", "Praticas": "Práticas", "Servicos": "Serviços",
-             "Cenario": "Cenário", "Dissertacao": "Dissertação", "Fundacao": "Fundação", "Joao": "João",
-             "Edifcios": "Edifícios", "Libnio": "Libânio", "Asfaltica": "Asfáltica", "Formacao": "Formação",
-             "Licitatorios": "Licitatórios", "Estrategico": "Estratégico", "Edicao": "Edição", "esforcos": "esforços",
-             "Calculo": "Cálculo", "CONTRATACAO": "CONTRATAÇÃO", "PRATICAS": "PRÁTICAS", "Agricolas": "Agrícolas",
-             "Industrias": "Indústrias", "instal agua": "instalações de água", "Flexo Simples": "Flexão Simples",
-             "Toro em": "Torção em", "Sapatas de Fundao": "Sapatas de Fundação",
-             "Medidasdesegurançaparaeventostemporarios": "Medidas de segurança para eventos temporários",
-             "medidasdesegurancaparaeventostemporarios": "Medidas de segurança para eventos temporários",
-             "Requistos": "Requisitos", "requistos": "requisitos", "areas de risco": "áreas de risco", "subsidiaria": "subsidiária",
-             "telecomunicacao": "telecomunicação", "Plantao": "Plantão", "Tecnico": "técnico",
-             "Construcao": "Construção", "construcao": "construção", "Digitalizacao": "Digitalização",
-             "Implementacao": "Implementação", "Classificacao": "Classificação", "classificacao": "classificação"}
+CONSERTOS = {
+    "Fundaes": "Fundações",
+    "fundao": "fundação",
+    "Fundae": "Fundação",
+    "Arajo": "Araújo",
+    "Metlicas": "Metálicas",
+    "Tcnica": "Técnica",
+    "Solicitaes": "Solicitações",
+    "Pricles": "Péricles",
+    "Jos ": "José ",
+    "Srgio": "Sérgio",
+    "Fora Cortante": "Força Cortante",
+    "Clculo": "Cálculo",
+    "Bsica": "Básica",
+    "Grfico": "Gráfico",
+    "Gerias": "Gerais",
+    "classifcação": "classificação",
+    "amostragems": "amostragem",
+    "OrientacaTecnica": "Orientação Técnica ",
+    "OrientacaoTecnica": "Orientação Técnica ",
+    "Orientaca ": "Orientação ",
+    "Orientacao": "Orientação",
+    "Hidrosanitários": "Hidrossanitários",
+    "Avaliacao": "Avaliação",
+    "Execucao": "Execução",
+    "execucao": "execução",
+    "Fundacoes": "Fundações",
+    "instalacoes": "instalações",
+    "aguas": "águas",
+    "residuos": "resíduos",
+    "lixiviacao": "lixiviação",
+    "Iluminacaodeemergencia": "Iluminação de emergência",
+    "Iluminacao": "Iluminação",
+    "Definicaodealtura": "Definição de altura",
+    "Pontodeencontrocomoareaderefugio": "Ponto de encontro como área de refúgio",
+    "VeiculosEletricos": "Veículos elétricos",
+    "Paineisfotovoltaicosegruposgeradoresdeenergia": "Painéis fotovoltaicos e grupos geradores de energia",
+    "Medidadesegurancanaoobrigatoriaadicional": "Medida de segurança não obrigatória adicional",
+    "guardaCorpoEcorrimao": "guarda-corpo e corrimão",
+    "Vazaosistematipo": "Vazão sistema tipo ",
+    "ExigenciadePTPID": "Exigência de PTPID",
+    "ProcedimentosCMAR": "Procedimentos CMAR",
+    "Pavimentacao": "Pavimentação",
+    "manutencao": "manutenção",
+    "edificacoes": "edificações",
+    "seguranca": "segurança",
+    "saidas": "saídas",
+    "emergencia": "emergência",
+    "Iluminaao": "Iluminância",
+    "representaao": "representação",
+    "enquadramentolotericas": "enquadramento de lotéricas",
+    "compartimentacao": "compartimentação",
+    "Plantao Tecnico": "Plantão técnico",
+    "Separacao": "Separação",
+    "Resistencia": "Resistência",
+    "incendio": "incêndio",
+    "fiscalizacao": "fiscalização",
+    "funcao": "função",
+    "ceramicos": "cerâmicos",
+    "apresentacao": "apresentação",
+    "sanitarios": "sanitários",
+    "analise": "análise",
+    "Analise": "Análise",
+    "ambito": "âmbito",
+    "Praticas": "Práticas",
+    "Servicos": "Serviços",
+    "Cenario": "Cenário",
+    "Dissertacao": "Dissertação",
+    "Fundacao": "Fundação",
+    "Joao": "João",
+    "Edifcios": "Edifícios",
+    "Libnio": "Libânio",
+    "Asfaltica": "Asfáltica",
+    "Formacao": "Formação",
+    "Licitatorios": "Licitatórios",
+    "Estrategico": "Estratégico",
+    "Edicao": "Edição",
+    "esforcos": "esforços",
+    "Calculo": "Cálculo",
+    "CONTRATACAO": "CONTRATAÇÃO",
+    "PRATICAS": "PRÁTICAS",
+    "Agricolas": "Agrícolas",
+    "Industrias": "Indústrias",
+    "instal agua": "instalações de água",
+    "Flexo Simples": "Flexão Simples",
+    "Toro em": "Torção em",
+    "Sapatas de Fundao": "Sapatas de Fundação",
+    "Medidasdesegurançaparaeventostemporarios": "Medidas de segurança para eventos temporários",
+    "medidasdesegurancaparaeventostemporarios": "Medidas de segurança para eventos temporários",
+    "Requistos": "Requisitos",
+    "requistos": "requisitos",
+    "areas de risco": "áreas de risco",
+    "subsidiaria": "subsidiária",
+    "telecomunicacao": "telecomunicação",
+    "Plantao": "Plantão",
+    "Tecnico": "técnico",
+    "Construcao": "Construção",
+    "construcao": "construção",
+    "Digitalizacao": "Digitalização",
+    "Implementacao": "Implementação",
+    "Classificacao": "Classificação",
+    "classificacao": "classificação",
+}
 TITULOS = {  # título oficial quando nem o nome do arquivo nem a 1ª página servem
     "NBR 6120": "Ações para o cálculo de estruturas de edificações",
     "NBR 8681": "Ações e segurança nas estruturas",
@@ -104,7 +172,8 @@ TITULOS = {  # título oficial quando nem o nome do arquivo nem a 1ª página se
     "NPT 009": "Compartimentação horizontal e compartimentação vertical",
     "NPT 017": "Brigada de incêndio",
     "NPT 027 Parte 2": "Grãos",
-    "NPT 028 Parte 1": "Gás liquefeito de petróleo (GLP)", "NPT 028 Parte 2": "Gás liquefeito de petróleo (GLP)",
+    "NPT 028 Parte 1": "Gás liquefeito de petróleo (GLP)",
+    "NPT 028 Parte 2": "Gás liquefeito de petróleo (GLP)",
     "NPT 028 Parte 3": "Gás liquefeito de petróleo (GLP)",
     "NPA 002": "PTPID e RTPID",
     "DIN EN ISO 23386": "Methodology to describe, author and maintain properties in interconnected data dictionaries",
@@ -113,17 +182,43 @@ TITULOS = {  # título oficial quando nem o nome do arquivo nem a 1ª página se
     "NBR ISO 19650-3": "Organização e digitização da informação com BIM - Fase de operação dos ativos",
     "NBR ISO 19650-5": "Organização e digitização da informação com BIM - Segurança da informação",
     "ISO 19650-6": "Organization and digitization of information - Health and safety information",
-    "NBR 14653-5": "Avaliação de bens - Partes 5, 6 e 7",
     "NPA 003": "Norma de procedimento administrativo 003",
 }
-BOILERPLATE = re.compile(r"(brasileira|v[aá]lida a partir|edi[cç][aã]o|edition|rio de janeiro|atribui[cç][oõ]es que|"
-                         r"vig[eê]ncia|january|february|march|april|may|june|july|august|september|october|november|"
-                         r"december|janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|"
-                         r"novembro|dezembro|copyright|reference number|todos os direitos)", re.I)
-RUIDO = [r"\s--\s.*$", r"\b[0-9a-f]{24,}\b", r"^ilide\.info[-_ ]", r"\bpdf\b", r"\bpr\b", r"^\[|\]",
-         r"\bNb\s*\d+\b", r"\brev\s*\d{4}\b", r"\bvers\s*\d+\s*\d*\b", r"\bversao\b\s*(para publicacao doe)?",
-         r"\bvers[aã]o\b", r"\s\bv\s*$", r"docslide\.com\.br[_ ]", r"\s*\(\d+\)", r"(?<=[a-z]{6})1\s*$", r"\b\d{1,2}\s(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\w*\s\d{2,4}\b", r"\b\d{1,2}\s\d{1,2}\s\d{2}\b", r"\bCORR\b", r"\b\d{1,2}\s+\d{2}$", r"\brev\s*\d+\b", r"\s-\s*(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\w*\s*$", r"\b\d+\s*$(?<=\bversao \d)", r"[_\s]0$", r"\bFinal\b",
-         r"^cms[_ ]files[_ ]\d+[_ ]\d+", r"^\d[_ ]\d{10,}"]
+BOILERPLATE = re.compile(
+    r"(brasileira|v[aá]lida a partir|edi[cç][aã]o|edition|rio de janeiro|atribui[cç][oõ]es que|"
+    r"vig[eê]ncia|january|february|march|april|may|june|july|august|september|october|november|"
+    r"december|janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|"
+    r"novembro|dezembro|copyright|reference number|todos os direitos)",
+    re.I,
+)
+RUIDO = [
+    r"\s--\s.*$",
+    r"\b[0-9a-f]{24,}\b",
+    r"^ilide\.info[-_ ]",
+    r"\bpdf\b",
+    r"\bpr\b",
+    r"^\[|\]",
+    r"\bNb\s*\d+\b",
+    r"\brev\s*\d{4}\b",
+    r"\bvers\s*\d+\s*\d*\b",
+    r"\bversao\b\s*(para publicacao doe)?",
+    r"\bvers[aã]o\b",
+    r"\s\bv\s*$",
+    r"docslide\.com\.br[_ ]",
+    r"\s*\(\d+\)",
+    r"(?<=[a-z]{6})1\s*$",
+    r"\b\d{1,2}\s(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\w*\s\d{2,4}\b",
+    r"\b\d{1,2}\s\d{1,2}\s\d{2}\b",
+    r"\bCORR\b",
+    r"\b\d{1,2}\s+\d{2}$",
+    r"\brev\s*\d+\b",
+    r"\s-\s*(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\w*\s*$",
+    r"\b\d+\s*$(?<=\bversao \d)",
+    r"[_\s]0$",
+    r"\bFinal\b",
+    r"^cms[_ ]files[_ ]\d+[_ ]\d+",
+    r"^\d[_ ]\d{10,}",
+]
 
 
 def demojibake(s):
@@ -147,6 +242,7 @@ def limpar(texto):
 def titulo_do_pdf(path):
     """1ª linha útil da 1ª página (normas do CBMPR só trazem o número no nome do arquivo)."""
     import pymupdf
+
     if path is None:
         return ""
     try:
@@ -155,12 +251,20 @@ def titulo_do_pdf(path):
             linhas = [l.strip() for l in d[0].get_text().splitlines() if l.strip()] if len(d) else []
     except Exception:
         return ""
-    ignorar = re.compile(r"(ESTADO|GOVERNO|SECRETARIA|POL[IÍ]CIA|BOMBEIROS|COMANDO|NORMA DE PROCEDIMENTO|"
-                         r"ORIENTA[CÇ][AÃ]O T[EÉ]CNICA|^NPT|^NPA|^ABNT|^NBR|^ISO|SUM[AÁ]RIO|P[AÁ]GINA|"
-                         r"\d{2}/\d{2}|vers[aã]o|^anexo)", re.I)
+    ignorar = re.compile(
+        r"(ESTADO|GOVERNO|SECRETARIA|POL[IÍ]CIA|BOMBEIROS|COMANDO|NORMA DE PROCEDIMENTO|"
+        r"ORIENTA[CÇ][AÃ]O T[EÉ]CNICA|^NPT|^NPA|^ABNT|^NBR|^ISO|SUM[AÁ]RIO|P[AÁ]GINA|"
+        r"\d{2}/\d{2}|vers[aã]o|^anexo)",
+        re.I,
+    )
     fraca = re.compile(r"\s(de|do|da|dos|das|e|a|o|para|por|com|em|no|na|à|ao|–|-)$", re.I)
     for i, l in enumerate(linhas[:30]):
-        if 8 <= len(l) <= 90 and not ignorar.search(l) and not BOILERPLATE.search(l) and sum(ch.isalpha() for ch in l) > len(l) * 0.6:
+        if (
+            8 <= len(l) <= 90
+            and not ignorar.search(l)
+            and not BOILERPLATE.search(l)
+            and sum(ch.isalpha() for ch in l) > len(l) * 0.6
+        ):
             j = i + 1
             while fraca.search(l) and j < len(linhas) and len(l) < 140:
                 l = f"{l} {linhas[j]}"
@@ -180,7 +284,7 @@ def nome_novo(rel, meta, path):
         return re.sub(r'[\\/:*?"<>|]', "-", novo)[:150].strip() + Path(rel).suffix.lower()
     m = N.CODIGO.search(stem)
     if meta["tipo"] == "norma" and m and Path(rel).suffix.lower() == ".pdf":
-        resto = stem[m.end():].replace("_", " ")
+        resto = stem[m.end() :].replace("_", " ")
         resto = re.sub(r"[Pp]arte[_\s]*0*\d+", " ", resto)
         resto = re.sub(r"(?<!\d)(19[5-9]\d|20[0-4]\d)(?!\d)", " ", resto)
         resto = re.sub(r"\b(versao|vers|rev|v)[_\s]*\d+(\.\d+)?\b", " ", resto, flags=re.I)
@@ -188,7 +292,7 @@ def nome_novo(rel, meta, path):
         norma = re.sub(r"(-(\d+)) Parte \2$", r"\1", meta["norma"])  # "15965-4 Parte 4" -> "15965-4"
         titulo = TITULOS.get(norma) or limpar(resto)
         if len(titulo) < 3:
-            titulo = limpar(stem[:m.start()])  # "Avaliacao-Bens-...-NBR-14653-4"
+            titulo = limpar(stem[: m.start()])  # "Avaliacao-Bens-...-NBR-14653-4"
         if len(titulo) < 3 or BOILERPLATE.search(titulo):
             titulo = limpar(titulo_do_pdf(path))
         if BOILERPLATE.search(titulo or ""):
@@ -217,6 +321,7 @@ def chave_nome(p):
 
 def texto_pdf(p):
     import pymupdf
+
     try:
         with pymupdf.open(p) as d:
             t = re.sub(r"\s+", "", " ".join(pg.get_text() for pg in d))
@@ -245,21 +350,36 @@ def quase_duplicados(arquivos, excluidos):
         for outro in ps[1:]:
             if fica.suffix.lower() == ".pdf":
                 ta, tb = texto_pdf(fica), texto_pdf(outro)
-                igual = bool(ta) and (ta[0] == tb[0]) and (ta[1] == tb[1] or (
-                    abs(len(ta[2]) - len(tb[2])) < 0.01 * len(ta[2]) and
-                    __import__("difflib").SequenceMatcher(None, ta[2][:30000], tb[2][:30000]).ratio() > 0.98))
+                igual = (
+                    bool(ta)
+                    and (ta[0] == tb[0])
+                    and (
+                        ta[1] == tb[1]
+                        or (
+                            abs(len(ta[2]) - len(tb[2])) < 0.01 * len(ta[2])
+                            and __import__("difflib").SequenceMatcher(None, ta[2][:30000], tb[2][:30000]).ratio() > 0.98
+                        )
+                    )
+                )
             else:
                 a, b = fica.read_bytes(), outro.read_bytes()
-                igual = len(a) == len(b) and sum(x != y for x, y in zip(a, b)) <= 64
+                igual = len(a) == len(b) and sum(x != y for x, y in zip(a, b, strict=True)) <= 64
             if igual:
-                out.append(["excluir", N.nfc(str(outro.relative_to(N.RAIZ))), "",
-                            f"quase duplicado (mesmo conteúdo) de {N.nfc(str(fica.relative_to(N.RAIZ)))}"])
+                out.append(
+                    [
+                        "excluir",
+                        N.nfc(str(outro.relative_to(N.RAIZ))),
+                        "",
+                        f"quase duplicado (mesmo conteúdo) de {N.nfc(str(fica.relative_to(N.RAIZ)))}",
+                    ]
+                )
     return out
 
 
 def versao(p):
     """(data interna do PDF, nº de páginas, bytes): maior = mais atual, depois maior."""
     import pymupdf
+
     try:
         with pymupdf.open(p) as d:
             m = d.metadata or {}
@@ -281,8 +401,14 @@ def plano():
         # fica: fora de MATERIAIS DE ESTUDO, sem "(1)", nome mais longo (mais descritivo)
         ps.sort(key=lambda p: ("MATERIAIS" in str(p), bool(re.search(r"\(\d+\)", p.name)), -len(p.stem)))
         for dup in ps[1:]:
-            linhas.append(["excluir", N.nfc(str(dup.relative_to(N.RAIZ))), "",
-                           f"duplicado de {N.nfc(str(ps[0].relative_to(N.RAIZ)))}"])
+            linhas.append(
+                [
+                    "excluir",
+                    N.nfc(str(dup.relative_to(N.RAIZ))),
+                    "",
+                    f"duplicado de {N.nfc(str(ps[0].relative_to(N.RAIZ)))}",
+                ]
+            )
         p = ps[0]
         rel = N.nfc(str(p.relative_to(N.RAIZ)))
         meta = cat.get(rel) or N.inferir(rel)
@@ -303,8 +429,12 @@ def plano():
     linhas = [l for l in linhas if not (l[0] == "renomear" and l[1] in excluidos)]
     mesma = {}
     for e in cat.values():  # mesma norma e ano em arquivos de conteúdo diferente: só avisar
-        if e["tipo"] == "norma" and N.CODIGO.search(e["norma"]) and e["arquivo"] not in excluidos \
-                and str(e.get("status", "")).startswith("ok"):
+        if (
+            e["tipo"] == "norma"
+            and N.CODIGO.search(e["norma"])
+            and e["arquivo"] not in excluidos
+            and str(e.get("status", "")).startswith("ok")
+        ):
             mesma.setdefault((N.cod(e["norma"]), e.get("ano")), []).append(e["arquivo"])
     for arqs in mesma.values():  # regra do usuário: fica a versão mais atual; empate -> a maior
         if len(arqs) > 1:
@@ -362,15 +492,19 @@ def aplicar():
         p = N.RAIZ / e["arquivo"]
         if p.exists():
             st = p.stat()
-            c.execute("UPDATE docs SET mtime=?, size=? WHERE arquivo=? AND sha1 IS NOT NULL",
-                      (st.st_mtime, st.st_size, e["arquivo"]))
+            c.execute(
+                "UPDATE docs SET mtime=?, size=? WHERE arquivo=? AND sha1 IS NOT NULL",
+                (st.st_mtime, st.st_size, e["arquivo"]),
+            )
     c.commit()
     N.salvar_catalogo(cat)
     novo_log = not LOG.exists()
     with open(LOG, "a", newline="") as f:
         csv.writer(f).writerows(([["acao", "de", "para"]] if novo_log else []) + log)
-    print(f"{sum(x[0] == 'renomeado' for x in log)} renomeados, {sum(x[0] == 'excluido' for x in log)} "
-          f"duplicados na Lixeira ({lixeira}); log em {LOG}")
+    print(
+        f"{sum(x[0] == 'renomeado' for x in log)} renomeados, {sum(x[0] == 'excluido' for x in log)} "
+        f"duplicados na Lixeira ({lixeira}); log em {LOG}"
+    )
 
 
 def desfazer():
