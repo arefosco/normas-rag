@@ -51,7 +51,9 @@ Real-collection index built in the container on 2026-12-17: **263 PDFs**, **27,6
 
 Reading: search works when the question uses the standard's own terms and fails on site jargon. It **never** answers "nothing found", because the query is an OR with no threshold. The agent must therefore check the passage before citing it. Failures and proposed fixes are in [`eval/resultados.md`](eval/resultados.md).
 
-**How the questions were built:** the author wrote them by reading clauses directly in the database, without querying the search before measurement. They split into 10 direct, 15 paraphrased, 8 synonym/acronym, 4 cross-standard and 6 unanswerable. **Review:** a sample of 10 questions awaits review by an engineer (list in `eval/resultados.md`).
+**How the questions were built:** written with AI assistance (Claude) by reading clauses directly in the database, without querying the search before measurement. They split into 10 direct, 15 paraphrased, 8 synonym/acronym, 4 cross-standard and 6 unanswerable. **Review:** a sample of 10 questions was reviewed by the author (an engineer) and approved unchanged.
+
+**Experiments:** a term-coverage threshold and a synonym dictionary were measured against the same set. Neither was adopted. The threshold does not reduce false positives when measured on the passage the agent sees. Synonyms raise hit@5 to 33/37, but they were written after seeing the failures. Details in `eval/resultados.md`.
 
 ## How to run
 
@@ -117,7 +119,7 @@ Environment variables: `NORMAS_RAIZ` (PDF folder), `NORMAS_DB` (index), `NORMAS_
 
 ## Limitations
 
-- **Evaluation:** 43 questions written by someone who knows the corpus, in a narrow domain (construction, PR fire code, BIM, Toledo-PR laws). Their wording tends to sit closer to the standards than a real user's would, and there are few questions per type. The collection is not public, so the numbers cannot be reproduced by third parties (the code and the questions can).
+- **Evaluation:** 43 questions written with AI assistance by someone who knows the corpus, in a narrow domain (construction, PR fire code, BIM, Toledo-PR laws). Their wording tends to sit closer to the standards than a real user's would, and there are few questions per type. The collection is not public, so the numbers cannot be reproduced by third parties (the code and the questions can).
 - **No relevance threshold:** out-of-scope questions get loosely related results (false positive 6/6).
 - **Search is lexical only (FTS5),** with no embeddings: synonyms and loose paraphrases may be missed.
 - Scanned PDFs: `ingest` runs OCR automatically with OCRmyPDF + Tesseract (por+eng) when `ocrmypdf` is installed. The Docker image ships both; outside it, install them separately. OCR copies are cached in `NORMAS_OCR` (`/data/ocr` in the container). Quality depends on the scan.
@@ -125,5 +127,6 @@ Environment variables: `NORMAS_RAIZ` (PDF folder), `NORMAS_DB` (index), `NORMAS_
 
 ## Next steps
 
-- Relevance threshold and domain synonyms, measured against `eval/perguntas.jsonl` before and after.
+- Validate domain synonyms on a fresh question set (the measured gain is contaminated).
+- Semantic threshold to declare gaps (the lexical threshold tested did not work).
 - Hybrid search (FTS5 + embeddings) with reranking.

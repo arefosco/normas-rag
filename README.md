@@ -51,7 +51,9 @@ Num escritório de engenharia, cada projeto precisa citar o **item exato** de no
 
 Leitura: a busca acerta quando a pergunta usa os termos da norma e perde quando usa linguagem de obra. Ela **nunca** responde "nada encontrado", porque a consulta é um OR sem limiar. Por isso, quem precisa conferir o trecho antes de citar é o agente. As falhas e as melhorias propostas estão em [`eval/resultados.md`](eval/resultados.md).
 
-**Como as perguntas foram criadas:** o autor escreveu as perguntas lendo os itens diretamente no banco, sem consultar a busca antes da medição. Elas se dividem em 10 diretas, 15 paráfrases, 8 com sinônimos ou siglas, 4 que atravessam normas e 6 sem resposta. **Revisão:** uma amostra de 10 perguntas aguarda revisão de um engenheiro. A lista está em `eval/resultados.md`.
+**Como as perguntas foram criadas:** foram escritas com apoio de IA (Claude) a partir da leitura direta dos itens no banco, sem consultar a busca antes da medição. Elas se dividem em 10 diretas, 15 paráfrases, 8 com sinônimos ou siglas, 4 que atravessam normas e 6 sem resposta. **Revisão:** uma amostra de 10 perguntas foi revisada pelo autor (engenheiro) e aprovada sem alteração.
+
+**Experimentos:** um limiar de cobertura de termos e um dicionário de sinônimos foram medidos contra o mesmo conjunto. Nenhum dos dois foi adotado. O limiar não reduz o falso positivo quando medido no trecho que o agente vê. Os sinônimos sobem o hit@5 para 33/37, mas foram escritos depois de ver as falhas. Os detalhes estão em `eval/resultados.md`.
 
 ## Como rodar
 
@@ -117,7 +119,7 @@ Variáveis de ambiente: `NORMAS_RAIZ` (pasta dos PDFs), `NORMAS_DB` (índice), `
 
 ## Limitações
 
-- **Avaliação:** 43 perguntas escritas por quem conhece o corpus, num domínio restrito (construção civil, incêndio PR, BIM, leis de Toledo-PR). O vocabulário tende a ficar mais próximo da norma do que o de um usuário real, e há poucas perguntas por tipo. O acervo não é público, então os números não são reproduzíveis por terceiros (o código e as perguntas são).
+- **Avaliação:** 43 perguntas escritas com apoio de IA por quem conhece o corpus, num domínio restrito (construção civil, incêndio PR, BIM, leis de Toledo-PR). O vocabulário tende a ficar mais próximo da norma do que o de um usuário real, e há poucas perguntas por tipo. O acervo não é público, então os números não são reproduzíveis por terceiros (o código e as perguntas são).
 - **Sem limiar de relevância:** perguntas fora do acervo recebem resultados de assunto vizinho (falso positivo 6/6).
 - **A busca é só lexical (FTS5),** sem embeddings: sinônimos e paráfrases distantes podem não ser encontrados.
 - PDFs escaneados: o `ingest` faz OCR automático com OCRmyPDF + Tesseract (por+eng) quando o `ocrmypdf` está instalado. A imagem Docker já traz os dois; fora dela, instale-os à parte. Cópias com OCR ficam em cache em `NORMAS_OCR`, que no container é `/data/ocr`. A qualidade depende da digitalização.
@@ -125,5 +127,6 @@ Variáveis de ambiente: `NORMAS_RAIZ` (pasta dos PDFs), `NORMAS_DB` (índice), `
 
 ## Próximos passos
 
-- Limiar de relevância e sinônimos do domínio, medidos contra `eval/perguntas.jsonl` com antes e depois.
+- Validar os sinônimos do domínio num conjunto novo de perguntas (o ganho medido está contaminado).
+- Limiar semântico para declarar lacuna (o limiar lexical testado não funcionou).
 - Busca híbrida (FTS5 + embeddings) com reranking.

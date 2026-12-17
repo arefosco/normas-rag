@@ -64,34 +64,57 @@ A regra do servidor MCP ("sem resultado → declarar lacuna") **nunca é acionad
 - Ela cai com a linguagem de obra (paráfrases: 10/15). O problema é a distância de vocabulário, que é o esperado numa busca só lexical.
 - O 8/8 do conjunto original era otimista: aquelas perguntas foram geradas a partir dos títulos dos itens.
 
-## Melhorias propostas (não aplicadas e não medidas)
+## Experimentos de melhoria (antes × depois)
 
-Cada uma deve ser medida contra **este mesmo conjunto**, com antes e depois, num commit separado:
+Medidos contra **este mesmo conjunto** com [`experimentos.py`](experimentos.py), sem alterar `normas.py`. A primeira linha é a rodada bruta acima.
 
-1. **Limiar de relevância ou consulta AND parcial:** exigir que uma fração mínima dos termos case, ou cortar pelo escore bm25. Alvo: reduzir o falso positivo sem perder hit@5.
-2. **Dicionário de sinônimos do domínio** ("golpe de aríete" → sobrepressão, "apartamento" → unidade autônoma, "concreto por fora do aço" → cobrimento). Alvo: as paráfrases.
-3. **Busca híbrida** (FTS5 + embeddings) com reranking. Alvo: paráfrases e falso positivo, usando o escore semântico como limiar.
+| variante | hit@1 | hit@3 | hit@5 | MRR@10 | falso positivo |
+|---|---|---|---|---|---|
+| base (busca atual) | 23/37 | 29/37 | 31/37 | 0.716 | 6/6 |
+| limiar 0.34, texto: item inteiro | 23/37 | 29/37 | 31/37 | 0.716 | 6/6 |
+| limiar 0.4, texto: item inteiro | 24/37 | 29/37 | 31/37 | 0.73 | 6/6 |
+| limiar 0.5, texto: item inteiro | 23/37 | 28/37 | 29/37 | 0.686 | 5/6 |
+| limiar 0.34, texto: 1a parte | 23/37 | 30/37 | 31/37 | 0.719 | 3/6 |
+| limiar 0.4, texto: 1a parte | 24/37 | 30/37 | 31/37 | 0.733 | 3/6 |
+| limiar 0.5, texto: 1a parte | 23/37 | 28/37 | 29/37 | 0.686 | 2/6 |
+| limiar 0.34, texto: snippet | 23/37 | 29/37 | 31/37 | 0.716 | 5/6 |
+| limiar 0.4, texto: snippet | 24/37 | 29/37 | 32/37 | 0.732 | 5/6 |
+| limiar 0.5, texto: snippet | 23/37 | 28/37 | 29/37 | 0.687 | 4/6 |
+| sinônimos (contaminado) | 24/37 | 31/37 | 33/37 | 0.752 | 6/6 |
 
-## Revisão humana (pendente)
+Uma variante extra, medida com uma implementação temporária em `normas.buscar` e depois revertida, calculou a cobertura **na parte do item que a busca devolveu**: hit@1 24/37, hit@3 29/37, hit@5 31/37, MRR 0,730, falso positivo **6/6**.
 
-Amostra de 10 perguntas para o André revisar antes de publicar. Para cada uma, conferir se a pergunta é realista e se o item esperado é mesmo a melhor resposta:
+**Conclusões**
+
+- **O limiar de cobertura não foi adotado.** O efeito sobre o falso positivo depende de qual texto se mede. O único corte grande (6/6 → 3/6) aparece com a "1ª parte" do item, uma escolha arbitrária. Com o texto que o agente vê (snippet) ou com a parte devolvida, o falso positivo fica em 5/6 ou 6/6. Limiares mais altos (0,5) perdem acertos. Pelo critério com princípio, o ganho não se sustenta, e o limiar também foi escolhido olhando este conjunto.
+- **Os sinônimos não foram adotados.** Eles sobem o hit@5 de 31 para 33 e o MRR de 0,716 para 0,752, mas o dicionário foi escrito depois de ver as falhas, então o ganho está contaminado. Antes de adotar, é preciso confirmar com perguntas novas.
+- A busca do `normas.py` segue **inalterada**. Para reduzir o falso positivo de verdade, o caminho indicado é um sinal semântico (busca híbrida com embeddings e um limiar no escore de similaridade), avaliado num conjunto novo.
+
+## Próximos passos
+
+1. Escrever 20 perguntas novas (sem olhar as falhas) para validar os sinônimos sem contaminação.
+2. Busca híbrida (FTS5 + embeddings) com reranking e limiar semântico para declarar lacuna.
+
+## Revisão humana
+
+Amostra de 10 perguntas revisada por André Refosco (engenheiro, autor do repositório) em 17/12/2026. Ele conferiu se cada pergunta é realista e se o item esperado é a melhor resposta. Resultado: aprovadas sem alteração.
 
 | ID | Tipo | Pergunta | Esperado | Revisado |
 |---|---|---|---|---|
-| D02 | direta | NBR 6118 cobrimento nominal e tolerância de execução | NBR 6118 7.4.7 | [ ] |
-| D07 | direta | Código de Obras de Toledo prazo para apresentar defesa contra a autuação | Código de Obras Art. 196 | [ ] |
-| P03 | paráfrase | posso colocar arame farpado em cima do muro de casa em Toledo | Código de Obras Art. 46 | [ ] |
-| P07 | paráfrase | prazo para começar a obra antes do projeto aprovado perder a validade | Zoneamento Art. 13 | [ ] |
-| P13 | paráfrase | o que precisa estar funcionando para a obra ser considerada concluída | Código de Obras Art. 31 | [ ] |
-| S05 | sigla | CA do lote em Toledo | Zoneamento Art. 63 | [ ] |
-| S08 | sigla | matriz RACI de responsabilidades na entrega das informações BIM | NBR ISO 19650-1 10.3 | [ ] |
-| M01 | multi-norma | altura dos corrimãos em rampas e escadas | NBR 9050 6.9.3.2 ou NPT 011 5.8.2 | [ ] |
-| M03 | multi-norma | extintores: capacidade extintora e posicionamento | NBR 15575-6 8.2.1 ou NPT 021 5.1 | [ ] |
-| N05 | sem resposta | umidade máxima dos grãos para armazenagem em silo | — (confirmar que o acervo não responde) | [ ] |
+| D02 | direta | NBR 6118 cobrimento nominal e tolerância de execução | NBR 6118 7.4.7 | ok |
+| D07 | direta | Código de Obras de Toledo prazo para apresentar defesa contra a autuação | Código de Obras Art. 196 | ok |
+| P03 | paráfrase | posso colocar arame farpado em cima do muro de casa em Toledo | Código de Obras Art. 46 | ok |
+| P07 | paráfrase | prazo para começar a obra antes do projeto aprovado perder a validade | Zoneamento Art. 13 | ok |
+| P13 | paráfrase | o que precisa estar funcionando para a obra ser considerada concluída | Código de Obras Art. 31 | ok |
+| S05 | sigla | CA do lote em Toledo | Zoneamento Art. 63 | ok |
+| S08 | sigla | matriz RACI de responsabilidades na entrega das informações BIM | NBR ISO 19650-1 10.3 | ok |
+| M01 | multi-norma | altura dos corrimãos em rampas e escadas | NBR 9050 6.9.3.2 ou NPT 011 5.8.2 | ok |
+| M03 | multi-norma | extintores: capacidade extintora e posicionamento | NBR 15575-6 8.2.1 ou NPT 021 5.1 | ok |
+| N05 | sem resposta | umidade máxima dos grãos para armazenagem em silo | — (confirmar que o acervo não responde) | ok |
 
 ## Limitações desta avaliação
 
-- As perguntas foram escritas por quem conhece o corpus, a partir da leitura direta dos itens no banco, sem passar pela busca. Ainda assim, o vocabulário tende a ficar mais próximo da norma do que o de um usuário real.
+- As perguntas foram escritas com apoio de IA (Claude), a partir da leitura direta dos itens no banco, sem passar pela busca. Uma amostra de 10 foi revisada por um engenheiro. Ainda assim, o vocabulário tende a ficar mais próximo da norma do que o de um usuário real.
 - O domínio é restrito: normas de construção civil, prevenção de incêndio (PR), BIM e legislação de Toledo-PR.
 - São 43 perguntas, poucas por tipo (multi-norma tem só 4). As porcentagens por tipo têm margem grande.
 - O acerto é medido no nível do item. Um subitem do item esperado conta como acerto; um item "irmão" que também responderia não conta.
