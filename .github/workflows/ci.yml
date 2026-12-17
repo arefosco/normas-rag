@@ -55,4 +55,6 @@ jobs:
       - name: Smoke test (autoteste e usuário não root)
         run: |
           docker run --rm normas-rag:ci teste
+          docker run --rm --entrypoint ocrmypdf normas-rag:ci --version
+          docker run --rm --entrypoint tesseract normas-rag:ci --list-langs | grep -q por
           test "$(docker run --rm --entrypoint id normas-rag:ci -u)" != "0"

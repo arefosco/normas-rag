@@ -36,6 +36,7 @@ RAIZ = Path(os.environ["NORMAS_RAIZ"]) if os.environ.get("NORMAS_RAIZ") else Non
 DB = Path(os.environ.get("NORMAS_DB", BASE / "normas.db"))
 CATALOGO = Path(os.environ.get("NORMAS_CATALOGO", BASE / "catalogo.yaml"))
 PERGUNTAS = Path(os.environ.get("NORMAS_PERGUNTAS", BASE / "perguntas.yaml"))
+OCR_DIR = Path(os.environ.get("NORMAS_OCR", BASE / "ocr"))  # cache das cópias com OCR
 MAX_CHUNK = 4000  # caracteres; itens maiores viram várias partes com o mesmo item
 
 
@@ -243,9 +244,9 @@ def ocr(pdf, h):
     """PDF escaneado -> cópia com camada de texto em ocr/<sha1>.pdf (cache). None se não der."""
     if not shutil.which("ocrmypdf"):
         return None
-    saida = BASE / "ocr" / f"{h}.pdf"
+    saida = OCR_DIR / f"{h}.pdf"
     if not saida.exists():
-        saida.parent.mkdir(exist_ok=True)
+        saida.parent.mkdir(parents=True, exist_ok=True)
         print(f"   OCR: {pdf.name}", file=sys.stderr, flush=True)
         # --force-ocr: --skip-text pulava páginas com só cabeçalho/marca d'água e deixava o PDF vazio
         r = subprocess.run(

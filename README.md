@@ -105,11 +105,10 @@ Variáveis de ambiente: `NORMAS_RAIZ` (pasta dos PDFs), `NORMAS_DB` (índice), `
 
 - **A avaliação é pequena:** são só 8 perguntas, geradas a partir de títulos de itens. A meta é 50 a 100 perguntas reais de projetos. O 100% não deve ser lido como precisão geral.
 - **A busca é só lexical (FTS5),** sem embeddings: sinônimos e paráfrases distantes podem não ser encontrados.
-- PDFs escaneados precisam de OCR antes da ingestão, e a etapa de OCR não está neste repositório.
+- PDFs escaneados: o `ingest` faz OCR automático com OCRmyPDF + Tesseract (por+eng) quando o `ocrmypdf` está instalado. A imagem Docker já traz os dois; fora dela, instale-os à parte. Cópias com OCR ficam em cache em `NORMAS_OCR`, que no container é `/data/ocr`. A qualidade depende da digitalização.
 - A inferência de metadados depende de nomes de arquivo razoavelmente padronizados (o `acervo.py` ajuda nisso).
 
 ## Próximos passos
 
 - Ampliar `perguntas.yaml` com perguntas reais e medir também o MRR.
 - Busca híbrida (FTS5 + embeddings) com reranking.
-- Incluir a etapa de OCR no pipeline.

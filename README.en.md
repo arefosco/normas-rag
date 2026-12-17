@@ -105,11 +105,10 @@ Environment variables: `NORMAS_RAIZ` (PDF folder), `NORMAS_DB` (index), `NORMAS_
 
 - **The evaluation set is small:** only 8 questions, generated from clause titles. The goal is 50 to 100 real project questions. The 100% figure should not be read as general accuracy.
 - **Search is lexical only (FTS5),** with no embeddings: synonyms and loose paraphrases may be missed.
-- Scanned PDFs need OCR before ingestion, and the OCR step is not in this repository.
+- Scanned PDFs: `ingest` runs OCR automatically with OCRmyPDF + Tesseract (por+eng) when `ocrmypdf` is installed. The Docker image ships both; outside it, install them separately. OCR copies are cached in `NORMAS_OCR` (`/data/ocr` in the container). Quality depends on the scan.
 - Metadata inference relies on reasonably consistent file names (`acervo.py` helps with that).
 
 ## Next steps
 
 - Grow `perguntas.yaml` with real questions and also report MRR.
 - Hybrid search (FTS5 + embeddings) with reranking.
-- Add the OCR step to the pipeline.
