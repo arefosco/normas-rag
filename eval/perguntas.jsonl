@@ -1,0 +1,43 @@
+{"id": "D01", "pergunta": "NBR 15575-1 altura mínima de pé-direito", "esperados": [{"norma": "NBR 15575-1", "item": "16.1"}], "tipo": "direta", "dificuldade": "facil"}
+{"id": "D02", "pergunta": "NBR 6118 cobrimento nominal e tolerância de execução", "esperados": [{"norma": "NBR 6118", "item": "7.4.7"}], "tipo": "direta", "dificuldade": "facil"}
+{"id": "D03", "pergunta": "NBR 10004 classificação de resíduos classe I perigosos e classe II não perigosos", "esperados": [{"norma": "NBR 10004", "item": "4.2"}], "tipo": "direta", "dificuldade": "facil"}
+{"id": "D04", "pergunta": "NBR 6492 posição do carimbo nas folhas de desenho", "esperados": [{"norma": "NBR 6492", "item": "4.5"}], "tipo": "direta", "dificuldade": "facil"}
+{"id": "D05", "pergunta": "NPT 022 dispositivo de recalque com duas entradas para vazão superior a 1.000 l/min", "esperados": [{"norma": "NPT 022", "item": "5.3.3"}], "tipo": "direta", "dificuldade": "facil"}
+{"id": "D06", "pergunta": "NBR 6122 ensaio de palheta (vane test) em solos moles", "esperados": [{"norma": "NBR 6122", "item": "4.5.4"}], "tipo": "direta", "dificuldade": "facil"}
+{"id": "D07", "pergunta": "Código de Obras de Toledo prazo para apresentar defesa contra a autuação", "esperados": [{"norma": "CODIGO DE OBRAS TOLEDO", "item": "Art. 196"}], "tipo": "direta", "dificuldade": "media"}
+{"id": "D08", "pergunta": "NBR 8681 verificação dos estados limites últimos com combinações últimas e estados limites de serviço com combinações de serviço", "esperados": [{"norma": "NBR 8681", "item": "4.3.1.3"}], "tipo": "direta", "dificuldade": "media"}
+{"id": "D09", "pergunta": "NBR 14653-2 grau de fundamentação com modelos de regressão linear", "esperados": [{"norma": "NBR 14653-2", "item": "9.2.1"}], "tipo": "direta", "dificuldade": "facil"}
+{"id": "D10", "pergunta": "NBR 16537 dimensionamento do piso tátil de alerta", "esperados": [{"norma": "NBR 16537", "item": "5.2"}], "tipo": "direta", "dificuldade": "facil"}
+{"id": "P01", "pergunta": "qual a menor altura livre entre piso e teto permitida num banheiro de apartamento", "esperados": [{"norma": "NBR 15575-1", "item": "16.1"}], "tipo": "parafrase", "dificuldade": "dificil"}
+{"id": "P02", "pergunta": "quantos centímetros de concreto devem ficar por fora do aço para proteger a armadura", "esperados": [{"norma": "NBR 6118", "item": "7.4.7"}], "tipo": "parafrase", "dificuldade": "dificil"}
+{"id": "P03", "pergunta": "posso colocar arame farpado em cima do muro de casa em Toledo", "esperados": [{"norma": "CODIGO DE OBRAS TOLEDO", "item": "Art. 46"}], "tipo": "parafrase", "dificuldade": "media"}
+{"id": "P04", "pergunta": "quanto da calçada o tapume da obra pode ocupar", "esperados": [{"norma": "CODIGO DE OBRAS TOLEDO", "item": "Art. 37"}], "tipo": "parafrase", "dificuldade": "media"}
+{"id": "P05", "pergunta": "escada caracol é permitida dentro de casa em Toledo", "esperados": [{"norma": "CODIGO DE OBRAS TOLEDO", "item": "Art. 55"}], "tipo": "parafrase", "dificuldade": "media"}
+{"id": "P06", "pergunta": "edícula encostada no muro do fundo do terreno conta na taxa de ocupação", "esperados": [{"norma": "Zoneamento Toledo", "item": "Art. 66"}], "tipo": "parafrase", "dificuldade": "media"}
+{"id": "P07", "pergunta": "quanto tempo tenho para começar a obra antes do projeto aprovado perder a validade em Toledo", "esperados": [{"norma": "Zoneamento Toledo", "item": "Art. 13"}], "tipo": "parafrase", "dificuldade": "dificil"}
+{"id": "P08", "pergunta": "quantos brigadistas preciso conforme o número de pessoas no prédio", "esperados": [{"norma": "NPT 017", "item": "6.2"}], "tipo": "parafrase", "dificuldade": "media"}
+{"id": "P09", "pergunta": "em que altura instalar a placa de alerta de risco no ambiente", "esperados": [{"norma": "NPT 020", "item": "6.1.2"}], "tipo": "parafrase", "dificuldade": "media"}
+{"id": "P10", "pergunta": "a válvula de descarga do vaso pode causar golpe de aríete de até quanto de pressão", "esperados": [{"norma": "NBR 15575-6", "item": "7.2.1"}], "tipo": "parafrase", "dificuldade": "dificil"}
+{"id": "P11", "pergunta": "parede entre dois apartamentos precisa resistir ao fogo por quanto tempo", "esperados": [{"norma": "NPT 008", "item": "5.4.4"}], "tipo": "parafrase", "dificuldade": "media"}
+{"id": "P12", "pergunta": "loja com fachada quase no alinhamento do lote precisa de marquise", "esperados": [{"norma": "CODIGO DE OBRAS TOLEDO", "item": "Art. 67"}], "tipo": "parafrase", "dificuldade": "media"}
+{"id": "P13", "pergunta": "o que precisa estar funcionando para a obra ser considerada concluída e pedir o habite-se", "esperados": [{"norma": "CODIGO DE OBRAS TOLEDO", "item": "Art. 31"}], "tipo": "parafrase", "dificuldade": "dificil"}
+{"id": "P14", "pergunta": "o solo afunda quando fica molhado: qual ensaio de laboratório pedir", "esperados": [{"norma": "NBR 6122", "item": "4.6.6"}], "tipo": "parafrase", "dificuldade": "dificil"}
+{"id": "P15", "pergunta": "armário e prateleira pendurados na parede: que carga a parede tem que aguentar", "esperados": [{"norma": "NBR 15575-4", "item": "7.3"}], "tipo": "parafrase", "dificuldade": "dificil"}
+{"id": "S01", "pergunta": "VUP dos sistemas da edificação habitacional", "esperados": [{"norma": "NBR 15575-1", "item": "14.2"}], "tipo": "sinonimo_sigla", "dificuldade": "media"}
+{"id": "S02", "pergunta": "TRRF do subsolo", "esperados": [{"norma": "NPT 008", "item": "5.7"}], "tipo": "sinonimo_sigla", "dificuldade": "media"}
+{"id": "S03", "pergunta": "EIR requisitos de troca de informação", "esperados": [{"norma": "NBR ISO 19650-1", "item": "5.5"}], "tipo": "sinonimo_sigla", "dificuldade": "facil"}
+{"id": "S04", "pergunta": "PIR requisitos de informação do projeto", "esperados": [{"norma": "NBR ISO 19650-1", "item": "5.4"}], "tipo": "sinonimo_sigla", "dificuldade": "facil"}
+{"id": "S05", "pergunta": "CA do lote em Toledo", "esperados": [{"norma": "Zoneamento Toledo", "item": "Art. 63"}], "tipo": "sinonimo_sigla", "dificuldade": "dificil"}
+{"id": "S06", "pergunta": "CAA classe de agressividade ambiental para estruturas correntes", "esperados": [{"norma": "NBR 6118", "item": "6.4"}], "tipo": "sinonimo_sigla", "dificuldade": "media"}
+{"id": "S07", "pergunta": "SVVIE peças suspensas", "esperados": [{"norma": "NBR 15575-4", "item": "7.3"}], "tipo": "sinonimo_sigla", "dificuldade": "media"}
+{"id": "S08", "pergunta": "matriz RACI de responsabilidades na entrega das informações BIM", "esperados": [{"norma": "NBR ISO 19650-1", "item": "10.3"}], "tipo": "sinonimo_sigla", "dificuldade": "dificil"}
+{"id": "M01", "pergunta": "altura dos corrimãos em rampas e escadas", "esperados": [{"norma": "NBR 9050", "item": "6.9.3.2"}, {"norma": "NPT 011", "item": "5.8.2"}], "tipo": "multi_norma", "dificuldade": "media"}
+{"id": "M02", "pergunta": "inclinação máxima de rampa acessível e de rampa de saída de emergência", "esperados": [{"norma": "NBR 9050", "item": "6.6.2.1"}, {"norma": "NPT 011", "item": "5.6"}], "tipo": "multi_norma", "dificuldade": "media"}
+{"id": "M03", "pergunta": "extintores: capacidade extintora e posicionamento na edificação", "esperados": [{"norma": "NBR 15575-6", "item": "8.2.1"}, {"norma": "NPT 021", "item": "5.1"}], "tipo": "multi_norma", "dificuldade": "media"}
+{"id": "M04", "pergunta": "tempo de resistência ao fogo de paredes de compartimentação entre unidades e de subsolo", "esperados": [{"norma": "NPT 008", "item": "5.4.4"}, {"norma": "NPT 008", "item": "5.7"}], "tipo": "multi_norma", "dificuldade": "media"}
+{"id": "N01", "pergunta": "requisitos de segurança para tirolesa em parque de aventura", "esperados": [], "tipo": "sem_resposta", "dificuldade": "-"}
+{"id": "N02", "pergunta": "dimensionamento de pavimento flexível de rodovia pelo método do DNIT", "esperados": [], "tipo": "sem_resposta", "dificuldade": "-"}
+{"id": "N03", "pergunta": "número mínimo de salva-vidas em piscina de clube", "esperados": [], "tipo": "sem_resposta", "dificuldade": "-"}
+{"id": "N04", "pergunta": "dimensionamento de aerogerador de pequeno porte para residência", "esperados": [], "tipo": "sem_resposta", "dificuldade": "-"}
+{"id": "N05", "pergunta": "umidade máxima dos grãos para armazenagem em silo", "esperados": [], "tipo": "sem_resposta", "dificuldade": "-"}
+{"id": "N06", "pergunta": "tempo de cura de piso de resina epóxi industrial", "esperados": [], "tipo": "sem_resposta", "dificuldade": "-"}

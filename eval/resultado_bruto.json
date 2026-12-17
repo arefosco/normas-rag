@@ -1,0 +1,922 @@
+{
+ "metricas": {
+  "perguntas": 43,
+  "respondiveis": 37,
+  "sem_resposta": 6,
+  "hit@1": 23,
+  "hit@3": 29,
+  "hit@5": 31,
+  "hit@10": 34,
+  "mrr@10": 0.716,
+  "falso_positivo": 6,
+  "hit@5_por_tipo": {
+   "direta": {
+    "n": 10,
+    "hit@5": 10
+   },
+   "parafrase": {
+    "n": 15,
+    "hit@5": 10
+   },
+   "sinonimo_sigla": {
+    "n": 8,
+    "hit@5": 8
+   },
+   "multi_norma": {
+    "n": 4,
+    "hit@5": 3
+   }
+  }
+ },
+ "detalhes": [
+  {
+   "id": "D01",
+   "pergunta": "NBR 15575-1 altura mínima de pé-direito",
+   "esperados": [
+    {
+     "norma": "NBR 15575-1",
+     "item": "16.1"
+    }
+   ],
+   "tipo": "direta",
+   "dificuldade": "facil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 15575-1 16.1",
+    "NBR 15575-1 16.1.1",
+    "NBR 15575-1 16.1.2",
+    "NBR 15575-1 95",
+    "NBR 15575-1 3.82"
+   ]
+  },
+  {
+   "id": "D02",
+   "pergunta": "NBR 6118 cobrimento nominal e tolerância de execução",
+   "esperados": [
+    {
+     "norma": "NBR 6118",
+     "item": "7.4.7"
+    }
+   ],
+   "tipo": "direta",
+   "dificuldade": "facil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 6118 7.4.7.2",
+    "NBR 6118 7.4.7.4",
+    "NBR 6118 7.1",
+    "NBR 6118 7.4.7.5",
+    "NBR 6118 7.4.7.6"
+   ]
+  },
+  {
+   "id": "D03",
+   "pergunta": "NBR 10004 classificação de resíduos classe I perigosos e classe II não perigosos",
+   "esperados": [
+    {
+     "norma": "NBR 10004",
+     "item": "4.2"
+    }
+   ],
+   "tipo": "direta",
+   "dificuldade": "facil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 10004 4.2.2",
+    "NBR 10004 4.2.2.1",
+    "NBR 10004 4.2",
+    "NBR 10004 4.2.2.2",
+    "NBR 10004 4.2.1"
+   ]
+  },
+  {
+   "id": "D04",
+   "pergunta": "NBR 6492 posição do carimbo nas folhas de desenho",
+   "esperados": [
+    {
+     "norma": "NBR 6492",
+     "item": "4.5"
+    }
+   ],
+   "tipo": "direta",
+   "dificuldade": "facil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 6492 4.5",
+    "NBR 6492 4.5.2",
+    "NBR 6492 4.4",
+    "NBR 6492 4.5.1",
+    "NBR 16752 5.4.6.2"
+   ]
+  },
+  {
+   "id": "D05",
+   "pergunta": "NPT 022 dispositivo de recalque com duas entradas para vazão superior a 1.000 l/min",
+   "esperados": [
+    {
+     "norma": "NPT 022",
+     "item": "5.3.3"
+    }
+   ],
+   "tipo": "direta",
+   "dificuldade": "facil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 022 5.3.3",
+    "NPT 022 5.3.7",
+    "NPT 022 5.3.6.4",
+    "NPT 022 5.3",
+    "NPT 022 5.3.6.5"
+   ]
+  },
+  {
+   "id": "D06",
+   "pergunta": "NBR 6122 ensaio de palheta (vane test) em solos moles",
+   "esperados": [
+    {
+     "norma": "NBR 6122",
+     "item": "4.5.4"
+    }
+   ],
+   "tipo": "direta",
+   "dificuldade": "facil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 6122 4.5.4",
+    "NBR 6122 91",
+    "Fundação U1 3",
+    "NBR 6122 8.6.1",
+    "NBR 6122 2"
+   ]
+  },
+  {
+   "id": "D07",
+   "pergunta": "Código de Obras de Toledo prazo para apresentar defesa contra a autuação",
+   "esperados": [
+    {
+     "norma": "CODIGO DE OBRAS TOLEDO",
+     "item": "Art. 196"
+    }
+   ],
+   "tipo": "direta",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "CODIGO DE OBRAS TOLEDO Art. 196",
+    "CODIGO DE OBRAS TOLEDO Art. 200",
+    "CODIGO DE OBRAS TOLEDO Art. 198",
+    "CODIGO DE OBRAS TOLEDO Art. 199",
+    "CODIGO DE OBRAS TOLEDO Art. 197"
+   ]
+  },
+  {
+   "id": "D08",
+   "pergunta": "NBR 8681 verificação dos estados limites últimos com combinações últimas e estados limites de serviço com combinações de serviço",
+   "esperados": [
+    {
+     "norma": "NBR 8681",
+     "item": "4.3.1.3"
+    }
+   ],
+   "tipo": "direta",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 8681 4.3.1.3",
+    "NBR 8681 4.3.2.2",
+    "NBR 8681 4.3.2.1",
+    "NBR 8681 4.1.2.2",
+    "NBR 6118 11.8.1"
+   ]
+  },
+  {
+   "id": "D09",
+   "pergunta": "NBR 14653-2 grau de fundamentação com modelos de regressão linear",
+   "esperados": [
+    {
+     "norma": "NBR 14653-2",
+     "item": "9.2.1"
+    }
+   ],
+   "tipo": "direta",
+   "dificuldade": "facil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 14653-2 9.2.1",
+    "NBR 14653-5 9.5",
+    "NBR 14653-2 10",
+    "NBR 14653-3 7.7.3.4",
+    "NBR 14653-2 6"
+   ]
+  },
+  {
+   "id": "D10",
+   "pergunta": "NBR 16537 dimensionamento do piso tátil de alerta",
+   "esperados": [
+    {
+     "norma": "NBR 16537",
+     "item": "5.2"
+    }
+   ],
+   "tipo": "direta",
+   "dificuldade": "facil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 16537 5.2",
+    "NBR 16537 6",
+    "NBR 16537 5.3",
+    "NBR 16537 3.18",
+    "NBR 16537 3.21"
+   ]
+  },
+  {
+   "id": "P01",
+   "pergunta": "qual a menor altura livre entre piso e teto permitida num banheiro de apartamento",
+   "esperados": [
+    {
+     "norma": "NBR 15575-1",
+     "item": "16.1"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "dificil",
+   "rank": 2,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 015 Parte 7 16.3",
+    "NBR 15575-1 16.1.1",
+    "NPT 024 4",
+    "NPT 024 1",
+    "NPT 015 Parte 2 8"
+   ]
+  },
+  {
+   "id": "P02",
+   "pergunta": "quantos centímetros de concreto devem ficar por fora do aço para proteger a armadura",
+   "esperados": [
+    {
+     "norma": "NBR 6118",
+     "item": "7.4.7"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "dificil",
+   "rank": null,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 6122 8.6.2",
+    "NBR 5410 3",
+    "NBR 8800 4.5.3",
+    "NBR 6118 4",
+    "NBR 8800 4.5.3.3"
+   ]
+  },
+  {
+   "id": "P03",
+   "pergunta": "posso colocar arame farpado em cima do muro de casa em Toledo",
+   "esperados": [
+    {
+     "norma": "CODIGO DE OBRAS TOLEDO",
+     "item": "Art. 46"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "CODIGO DE OBRAS TOLEDO Art. 46",
+    "CODIGO DE OBRAS TOLEDO Art. 153",
+    "CODIGO DE OBRAS TOLEDO Art. 205",
+    "CODIGO DE OBRAS TOLEDO Art. 37",
+    "NBR 15965-4 6.1"
+   ]
+  },
+  {
+   "id": "P04",
+   "pergunta": "quanto da calçada o tapume da obra pode ocupar",
+   "esperados": [
+    {
+     "norma": "CODIGO DE OBRAS TOLEDO",
+     "item": "Art. 37"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "CODIGO DE OBRAS TOLEDO Art. 37",
+    "NBR 9050 2",
+    "CODIGO DE OBRAS TOLEDO Art. 215",
+    "NBR 16537 3.4",
+    "NBR 12721 4"
+   ]
+  },
+  {
+   "id": "P05",
+   "pergunta": "escada caracol é permitida dentro de casa em Toledo",
+   "esperados": [
+    {
+     "norma": "CODIGO DE OBRAS TOLEDO",
+     "item": "Art. 55"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "CODIGO DE OBRAS TOLEDO Art. 55",
+    "CODIGO DE OBRAS TOLEDO Art. 140",
+    "CODIGO DE OBRAS TOLEDO Art. 60",
+    "NPT 027 Parte 2 8",
+    "NPT 012 6.2.10"
+   ]
+  },
+  {
+   "id": "P06",
+   "pergunta": "edícula encostada no muro do fundo do terreno conta na taxa de ocupação",
+   "esperados": [
+    {
+     "norma": "Zoneamento Toledo",
+     "item": "Art. 66"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "Zoneamento Toledo Art. 66",
+    "NPT 028 5.3.8",
+    "Zoneamento Toledo Art. 5",
+    "NPT 003 4.379",
+    "Lei parcelamento Toledo Art. 12"
+   ]
+  },
+  {
+   "id": "P07",
+   "pergunta": "quanto tempo tenho para começar a obra antes do projeto aprovado perder a validade em Toledo",
+   "esperados": [
+    {
+     "norma": "Zoneamento Toledo",
+     "item": "Art. 13"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "dificil",
+   "rank": 8,
+   "n_resultados": 10,
+   "top5": [
+    "CODIGO DE OBRAS TOLEDO Art. 8",
+    "CODIGO DE OBRAS TOLEDO Art. 25",
+    "CODIGO DE OBRAS TOLEDO Art. 188",
+    "Lei parcelamento Toledo Art. 31",
+    "Zoneamento Toledo Art. 18"
+   ]
+  },
+  {
+   "id": "P08",
+   "pergunta": "quantos brigadistas preciso conforme o número de pessoas no prédio",
+   "esperados": [
+    {
+     "norma": "NPT 017",
+     "item": "6.2"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "media",
+   "rank": 2,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 017 6.1.2",
+    "NPT 017 6.2",
+    "NPT 016 8.2",
+    "NPT 017 6.2.4",
+    "NPT 017 10.2.1"
+   ]
+  },
+  {
+   "id": "P09",
+   "pergunta": "em que altura instalar a placa de alerta de risco no ambiente",
+   "esperados": [
+    {
+     "norma": "NPT 020",
+     "item": "6.1.2"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 020 6.1.2",
+    "NPT 020 2",
+    "NBR 16537 5.2",
+    "NBR 16537 5.3",
+    "NBR 16537 3.21"
+   ]
+  },
+  {
+   "id": "P10",
+   "pergunta": "a válvula de descarga do vaso pode causar golpe de aríete de até quanto de pressão",
+   "esperados": [
+    {
+     "norma": "NBR 15575-6",
+     "item": "7.2.1"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "dificil",
+   "rank": null,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 5626 1",
+    "NBR 5626 24",
+    "NPT 028 Parte 3 4.50",
+    "NBR 5626 12",
+    "NBR 5626 28"
+   ]
+  },
+  {
+   "id": "P11",
+   "pergunta": "parede entre dois apartamentos precisa resistir ao fogo por quanto tempo",
+   "esperados": [
+    {
+     "norma": "NPT 008",
+     "item": "5.4.4"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "media",
+   "rank": null,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 028 Parte 2 4.20",
+    "NPT 011 5.11.1.2",
+    "NPT 007 3",
+    "NPT 007 3",
+    "NPT 009 6.2.1.1.4"
+   ]
+  },
+  {
+   "id": "P12",
+   "pergunta": "loja com fachada quase no alinhamento do lote precisa de marquise",
+   "esperados": [
+    {
+     "norma": "CODIGO DE OBRAS TOLEDO",
+     "item": "Art. 67"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "CODIGO DE OBRAS TOLEDO Art. 67",
+    "CODIGO DE OBRAS TOLEDO Art. 66",
+    "NBR 13133 3.1",
+    "Zoneamento Toledo Art. 64",
+    "NBR 16537 7.8.1"
+   ]
+  },
+  {
+   "id": "P13",
+   "pergunta": "o que precisa estar funcionando para a obra ser considerada concluída e pedir o habite-se",
+   "esperados": [
+    {
+     "norma": "CODIGO DE OBRAS TOLEDO",
+     "item": "Art. 31"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "dificil",
+   "rank": 2,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 003 4.339",
+    "CODIGO DE OBRAS TOLEDO Art. 31",
+    "CODIGO DE OBRAS TOLEDO Art. 32",
+    "Plano diretor Toledo Art. 122",
+    "CODIGO DE OBRAS TOLEDO Art. 33"
+   ]
+  },
+  {
+   "id": "P14",
+   "pergunta": "o solo afunda quando fica molhado: qual ensaio de laboratório pedir",
+   "esperados": [
+    {
+     "norma": "NBR 6122",
+     "item": "4.6.6"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "dificil",
+   "rank": 8,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 6122 4.6.7",
+    "NBR 6122 4.6.2",
+    "NBR 6122 4.6.5",
+    "NBR 6122 4.6.3",
+    "NBR 15575-3 14.2.1.1"
+   ]
+  },
+  {
+   "id": "P15",
+   "pergunta": "armário e prateleira pendurados na parede: que carga a parede tem que aguentar",
+   "esperados": [
+    {
+     "norma": "NBR 15575-4",
+     "item": "7.3"
+    }
+   ],
+   "tipo": "parafrase",
+   "dificuldade": "dificil",
+   "rank": 4,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 15575-4 17",
+    "NBR 15575-4 17",
+    "NBR 5410 2",
+    "NBR 15575-4 7.3",
+    "NBR 15575-4 7.3"
+   ]
+  },
+  {
+   "id": "S01",
+   "pergunta": "VUP dos sistemas da edificação habitacional",
+   "esperados": [
+    {
+     "norma": "NBR 15575-1",
+     "item": "14.2"
+    }
+   ],
+   "tipo": "sinonimo_sigla",
+   "dificuldade": "media",
+   "rank": 2,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 15575-1 18.5",
+    "NBR 15575-1 14.2.2",
+    "NBR 15575-4 14.2.1",
+    "NBR 15575-1 14.2.1",
+    "NBR 15575-1 14.2.5"
+   ]
+  },
+  {
+   "id": "S02",
+   "pergunta": "TRRF do subsolo",
+   "esperados": [
+    {
+     "norma": "NPT 008",
+     "item": "5.7"
+    }
+   ],
+   "tipo": "sinonimo_sigla",
+   "dificuldade": "media",
+   "rank": 3,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 008 2",
+    "NPT 008 2",
+    "NPT 008 5.7",
+    "NPT 008 5.10",
+    "NPT 008 5.19.1"
+   ]
+  },
+  {
+   "id": "S03",
+   "pergunta": "EIR requisitos de troca de informação",
+   "esperados": [
+    {
+     "norma": "NBR ISO 19650-1",
+     "item": "5.5"
+    }
+   ],
+   "tipo": "sinonimo_sigla",
+   "dificuldade": "facil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR ISO 19650-1 5.5",
+    "NBR ISO 19650-1 3.3.6",
+    "Volume 1 Conceitos Básicos e Requisitos 2.2.4",
+    "Diretrizes bim 9.1.2.3",
+    "GUIA DE BOAS PRÁTICAS PARA CONTRATAÇÃO EM BIM V1 Diretrizes Gerais 2.32"
+   ]
+  },
+  {
+   "id": "S04",
+   "pergunta": "PIR requisitos de informação do projeto",
+   "esperados": [
+    {
+     "norma": "NBR ISO 19650-1",
+     "item": "5.4"
+    }
+   ],
+   "tipo": "sinonimo_sigla",
+   "dificuldade": "facil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR ISO 19650-1 5.4",
+    "NBR ISO 19650-1 3.3.5",
+    "Volume 1 Conceitos Básicos e Requisitos 2.2.3",
+    "GUIA DE BOAS PRÁTICAS PARA CONTRATAÇÃO EM BIM V1 Diretrizes Gerais 2.31",
+    "Diretrizes bim 9.1.2.2"
+   ]
+  },
+  {
+   "id": "S05",
+   "pergunta": "CA do lote em Toledo",
+   "esperados": [
+    {
+     "norma": "Zoneamento Toledo",
+     "item": "Art. 63"
+    }
+   ],
+   "tipo": "sinonimo_sigla",
+   "dificuldade": "dificil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "Zoneamento Toledo Art. 63",
+    "Zoneamento Toledo Art. 65",
+    "Zoneamento Toledo Art. 66",
+    "Lei parcelamento Toledo Art. 24",
+    "Zoneamento Toledo Art. 46"
+   ]
+  },
+  {
+   "id": "S06",
+   "pergunta": "CAA classe de agressividade ambiental para estruturas correntes",
+   "esperados": [
+    {
+     "norma": "NBR 6118",
+     "item": "6.4"
+    }
+   ],
+   "tipo": "sinonimo_sigla",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 6118 6.4.2",
+    "NBR 6118 2",
+    "NBR 6118 15",
+    "NBR 12655 5.2.2",
+    "NBR 6118 5"
+   ]
+  },
+  {
+   "id": "S07",
+   "pergunta": "SVVIE peças suspensas",
+   "esperados": [
+    {
+     "norma": "NBR 15575-4",
+     "item": "7.3"
+    }
+   ],
+   "tipo": "sinonimo_sigla",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 15575-4 7.3.1",
+    "NBR 15575-4 17",
+    "NBR 15575-4 17",
+    "NBR 15575-4 7.3.1",
+    "NBR 15575-4 7.3"
+   ]
+  },
+  {
+   "id": "S08",
+   "pergunta": "matriz RACI de responsabilidades na entrega das informações BIM",
+   "esperados": [
+    {
+     "norma": "NBR ISO 19650-1",
+     "item": "10.3"
+    }
+   ],
+   "tipo": "sinonimo_sigla",
+   "dificuldade": "dificil",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR ISO 19650-1 10.3",
+    "NBR ISO 19650-1 3.1.1",
+    "NBR ISO 19650-2 8",
+    "NBR ISO 19650-3 8",
+    "NBR ISO 19650-2 8.2"
+   ]
+  },
+  {
+   "id": "M01",
+   "pergunta": "altura dos corrimãos em rampas e escadas",
+   "esperados": [
+    {
+     "norma": "NBR 9050",
+     "item": "6.9.3.2"
+    },
+    {
+     "norma": "NPT 011",
+     "item": "5.8.2"
+    }
+   ],
+   "tipo": "multi_norma",
+   "dificuldade": "media",
+   "rank": 3,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 012 6.2.3",
+    "NPT 012 6.4.11",
+    "NPT 011 5.8.2.7",
+    "NPT 011 5.8.2.1",
+    "NPT 012 6.4.6"
+   ]
+  },
+  {
+   "id": "M02",
+   "pergunta": "inclinação máxima de rampa acessível e de rampa de saída de emergência",
+   "esperados": [
+    {
+     "norma": "NBR 9050",
+     "item": "6.6.2.1"
+    },
+    {
+     "norma": "NPT 011",
+     "item": "5.6"
+    }
+   ],
+   "tipo": "multi_norma",
+   "dificuldade": "media",
+   "rank": 8,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 012 4.9",
+    "NPT 003 4.185",
+    "NPT 012 6.2.7",
+    "NBR 9050 2",
+    "NBR 9050 3.1.30"
+   ]
+  },
+  {
+   "id": "M03",
+   "pergunta": "extintores: capacidade extintora e posicionamento na edificação",
+   "esperados": [
+    {
+     "norma": "NBR 15575-6",
+     "item": "8.2.1"
+    },
+    {
+     "norma": "NPT 021",
+     "item": "5.1"
+    }
+   ],
+   "tipo": "multi_norma",
+   "dificuldade": "media",
+   "rank": 1,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 15575-6 8.2.1",
+    "NPT 021 5.1.4.1",
+    "NPT 021 5.1.1",
+    "NPT 021 5.1.2",
+    "NBR 15575-6 8.2.1.1"
+   ]
+  },
+  {
+   "id": "M04",
+   "pergunta": "tempo de resistência ao fogo de paredes de compartimentação entre unidades e de subsolo",
+   "esperados": [
+    {
+     "norma": "NPT 008",
+     "item": "5.4.4"
+    },
+    {
+     "norma": "NPT 008",
+     "item": "5.7"
+    }
+   ],
+   "tipo": "multi_norma",
+   "dificuldade": "media",
+   "rank": 5,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 15575-4 8.4.1",
+    "NBR 15575-3 8.3.1",
+    "NPT 009 5.5.2",
+    "NPT 015 Parte 2 8.2.5.3",
+    "NPT 008 5.7.4.2"
+   ]
+  },
+  {
+   "id": "N01",
+   "pergunta": "requisitos de segurança para tirolesa em parque de aventura",
+   "esperados": [],
+   "tipo": "sem_resposta",
+   "dificuldade": "-",
+   "rank": null,
+   "n_resultados": 10,
+   "top5": [
+    "Plano diretor Toledo Art. 155",
+    "NPT 028 Parte 3 5.2.6",
+    "Plano diretor Toledo Art. 156",
+    "NPA 005 Art. 4",
+    "Zonas urbanas Toledo Art. 6"
+   ]
+  },
+  {
+   "id": "N02",
+   "pergunta": "dimensionamento de pavimento flexível de rodovia pelo método do DNIT",
+   "esperados": [],
+   "tipo": "sem_resposta",
+   "dificuldade": "-",
+   "rank": null,
+   "n_resultados": 10,
+   "top5": [
+    "Manual de obras rodovirias e pavimentao urbana 4",
+    "Pavimentação Asfáltica Formação Básica para engenheiros 3",
+    "Pavimentação Asfáltica Formação Básica para engenheiros 1",
+    "Pavimentação Asfáltica Formação Básica para engenheiros 4",
+    "NBR 16401-1 10.2.1.3"
+   ]
+  },
+  {
+   "id": "N03",
+   "pergunta": "número mínimo de salva-vidas em piscina de clube",
+   "esperados": [],
+   "tipo": "sem_resposta",
+   "dificuldade": "-",
+   "rank": null,
+   "n_resultados": 10,
+   "top5": [
+    "NBR 12721 4",
+    "NBR 9050 4",
+    "CBMPR CSCIP 2026 Art. 35",
+    "NBR 15965-6 01",
+    "NBR 9050 3"
+   ]
+  },
+  {
+   "id": "N04",
+   "pergunta": "dimensionamento de aerogerador de pequeno porte para residência",
+   "esperados": [],
+   "tipo": "sem_resposta",
+   "dificuldade": "-",
+   "rank": null,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 028 Parte 3 7",
+    "Zoneamento Toledo Art. 50",
+    "Zoneamento Toledo Art. 48",
+    "Zoneamento Toledo Art. 51",
+    "Zoneamento Toledo Art. 52"
+   ]
+  },
+  {
+   "id": "N05",
+   "pergunta": "umidade máxima dos grãos para armazenagem em silo",
+   "esperados": [],
+   "tipo": "sem_resposta",
+   "dificuldade": "-",
+   "rank": null,
+   "n_resultados": 10,
+   "top5": [
+    "NPT 027 Parte 1 4.46",
+    "NPT 027 Parte 1 4.52",
+    "NPT 027 Parte 2 5",
+    "NPT 027 Parte 1 4.53",
+    "NPT 027 Parte 2 8"
+   ]
+  },
+  {
+   "id": "N06",
+   "pergunta": "tempo de cura de piso de resina epóxi industrial",
+   "esperados": [],
+   "tipo": "sem_resposta",
+   "dificuldade": "-",
+   "rank": null,
+   "n_resultados": 10,
+   "top5": [
+    "Patologia, Recuperação e Reforço de Estruturas de Concreto Vicente Custódia Moreira de Souza 5",
+    "Patologia, Recuperação e Reforço de Estruturas de Concreto Vicente Custódia Moreira de Souza 96",
+    "NPT 024 1.4.3.4",
+    "NPT 024 1.4.3.3",
+    "NPT 024 1.4.3.9"
+   ]
+  }
+ ]
+}
