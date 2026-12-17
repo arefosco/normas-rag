@@ -2,14 +2,17 @@ from pathlib import Path
 
 import pytest
 
-import acervo
 import normas
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
-def test_autoteste_embutido():
+def test_autoteste_embutido(monkeypatch, tmp_path):
     normas.teste()
+    # acervo.py exige um acervo configurado já no import; o autoteste dele não lê a pasta
+    monkeypatch.setattr(normas, "RAIZ", tmp_path)
+    import acervo
+
     acervo.teste()
 
 
