@@ -1,0 +1,22 @@
+Norma sintetica de escadas - documento ficticio para testes
+Sumario
+1 Escopo ........ 1
+3 Requisitos ........ 2
+---PAGINA---
+1 Escopo
+Este documento ficticio estabelece requisitos de teste para escadas de uso comum.
+2 Termos e definicoes
+2.1 Degrau
+Elemento horizontal de apoio do pe, composto por piso e espelho.
+2.2 Patamar
+Plataforma de descanso entre dois lances consecutivos.
+---PAGINA---
+3 Requisitos
+3.1 Largura minima
+A largura minima util da escada de uso comum e de 1200 mm, medida entre faces internas.
+3.2 Corrimao
+O corrimao deve ser continuo em todo o lance, sem interrupcao nos patamares.
+3.2.1 Altura do corrimao
+A altura do corrimao fica entre 800 mm e 920 mm acima da quina do degrau.
+3.3 Iluminacao
+A escada recebe iluminacao de balizamento junto aos degraus.

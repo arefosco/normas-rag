@@ -1,0 +1,11 @@
+# Perguntas do acervo sintético (CI). Não medem a qualidade no acervo real.
+- pergunta: largura minima da escada de uso comum
+  norma: NBR 9901
+  item: "3.1"
+- pergunta: altura do corrimao acima do degrau
+  norma: NBR 9901
+  item: "3.2.1"
+- pergunta: recuo frontal minimo da edificacao residencial
+  norma: CODIGO FICTICIO DE OBRAS
+  item: "Art. 4"
+  disciplina: legislacao

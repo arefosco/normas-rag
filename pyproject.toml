@@ -1,0 +1,29 @@
+[project]
+name = "normas-rag"
+version = "0.1.0"
+description = "Busca por item em normas técnicas (SQLite FTS5) com servidor MCP para agentes de IA"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# Mesmas dependências do cabeçalho `# /// script` de normas.py (manter as duas listas iguais).
+dependencies = ["pymupdf", "pyyaml", "mcp>=1.2,<2"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# E741: nomes de variável curtos (l) usados no parser de linhas
+ignore = ["E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = [".", "tests/fixtures"]

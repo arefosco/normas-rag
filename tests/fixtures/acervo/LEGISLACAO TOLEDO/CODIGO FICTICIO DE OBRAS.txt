@@ -1,0 +1,7 @@
+Codigo ficticio de obras - lei inventada para testes
+Art. 1 Esta lei ficticia regula obras em um municipio imaginario.
+Art. 2 A obra depende de alvara emitido pela prefeitura imaginaria.
+Art. 3 O projeto aprovado tem validade de dois anos.
+Art. 4 O recuo frontal minimo das edificacoes residenciais e de 3,00 m contados do alinhamento.
+Art. 5 A taxa de permeabilidade minima do lote e de 15 por cento.
+Art. 6 A calcada deve ser continua e sem degraus.

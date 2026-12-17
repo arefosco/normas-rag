@@ -1,0 +1,11 @@
+Norma sintetica de escadas - edicao antiga ficticia
+1 Escopo
+Edicao antiga ficticia, substituida pela de 2020.
+2 Termos
+2.1 Degrau
+Elemento de apoio.
+3 Requisitos
+3.1 Largura minima
+A largura minima util da escada de uso comum era de 1100 mm na edicao antiga.
+3.2 Corrimao
+Corrimao em um dos lados.
