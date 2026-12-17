@@ -34,12 +34,24 @@ Num escritório de engenharia, cada projeto precisa citar o **item exato** de no
 
 | Métrica | Valor |
 |---|---|
-| Documentos indexados | 280 |
-| Trechos (itens) indexados | 31.979 |
-| hit@5 no conjunto de avaliação | **8/8 (100%)** |
-| Autoteste de divisão em itens e inferência de metadados | ok |
+Índice do acervo real construído no container em 17/12/2026: **263 PDFs**, **27.637 trechos**.
 
-> O conjunto de avaliação ainda é pequeno (8 perguntas). Veja as limitações.
+**Avaliação ampliada** ([`eval/`](eval/resultados.md)): 43 perguntas, das quais 37 têm resposta no acervo e 6 não têm. Execução única, sem ajustar índice nem busca.
+
+| Métrica | Valor |
+|---|---|
+| hit@1 | 23/37 (62%) |
+| hit@3 | 29/37 (78%) |
+| hit@5 | **31/37 (84%)** |
+| MRR@10 | 0,716 |
+| hit@5: perguntas diretas e com siglas | 18/18 |
+| hit@5: paráfrases em linguagem de obra | 10/15 |
+| Falso positivo (perguntas sem resposta que recebem resultado) | **6/6** |
+| Conjunto histórico (`perguntas.yaml`, 8 perguntas) | hit@5 8/8 |
+
+Leitura: a busca acerta quando a pergunta usa os termos da norma e perde quando usa linguagem de obra. Ela **nunca** responde "nada encontrado", porque a consulta é um OR sem limiar. Por isso, quem precisa conferir o trecho antes de citar é o agente. As falhas e as melhorias propostas estão em [`eval/resultados.md`](eval/resultados.md).
+
+**Como as perguntas foram criadas:** o autor escreveu as perguntas lendo os itens diretamente no banco, sem consultar a busca antes da medição. Elas se dividem em 10 diretas, 15 paráfrases, 8 com sinônimos ou siglas, 4 que atravessam normas e 6 sem resposta. **Revisão:** uma amostra de 10 perguntas aguarda revisão de um engenheiro. A lista está em `eval/resultados.md`.
 
 ## Como rodar
 
@@ -105,12 +117,13 @@ Variáveis de ambiente: `NORMAS_RAIZ` (pasta dos PDFs), `NORMAS_DB` (índice), `
 
 ## Limitações
 
-- **A avaliação é pequena:** são só 8 perguntas, geradas a partir de títulos de itens. A meta é 50 a 100 perguntas reais de projetos. O 100% não deve ser lido como precisão geral.
+- **Avaliação:** 43 perguntas escritas por quem conhece o corpus, num domínio restrito (construção civil, incêndio PR, BIM, leis de Toledo-PR). O vocabulário tende a ficar mais próximo da norma do que o de um usuário real, e há poucas perguntas por tipo. O acervo não é público, então os números não são reproduzíveis por terceiros (o código e as perguntas são).
+- **Sem limiar de relevância:** perguntas fora do acervo recebem resultados de assunto vizinho (falso positivo 6/6).
 - **A busca é só lexical (FTS5),** sem embeddings: sinônimos e paráfrases distantes podem não ser encontrados.
 - PDFs escaneados: o `ingest` faz OCR automático com OCRmyPDF + Tesseract (por+eng) quando o `ocrmypdf` está instalado. A imagem Docker já traz os dois; fora dela, instale-os à parte. Cópias com OCR ficam em cache em `NORMAS_OCR`, que no container é `/data/ocr`. A qualidade depende da digitalização.
 - A inferência de metadados depende de nomes de arquivo razoavelmente padronizados (o `acervo.py` ajuda nisso).
 
 ## Próximos passos
 
-- Ampliar `perguntas.yaml` com perguntas reais e medir também o MRR.
+- Limiar de relevância e sinônimos do domínio, medidos contra `eval/perguntas.jsonl` com antes e depois.
 - Busca híbrida (FTS5 + embeddings) com reranking.

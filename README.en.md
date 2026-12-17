@@ -34,12 +34,24 @@ At an engineering firm, every project must cite the **exact clause** of technica
 
 | Metric | Value |
 |---|---|
-| Indexed documents | 280 |
-| Indexed chunks (clauses) | 31,979 |
-| hit@5 on the evaluation set | **8/8 (100%)** |
-| Chunking and metadata-inference self-test | ok |
+Real-collection index built in the container on 2026-12-17: **263 PDFs**, **27,637 chunks**.
 
-> The evaluation set is still small (8 questions). See the limitations.
+**Extended evaluation** ([`eval/`](eval/resultados.md), in Portuguese): 43 questions, 37 answerable and 6 with no answer in the collection. Single run, no tuning of index or search.
+
+| Metric | Value |
+|---|---|
+| hit@1 | 23/37 (62%) |
+| hit@3 | 29/37 (78%) |
+| hit@5 | **31/37 (84%)** |
+| MRR@10 | 0.716 |
+| hit@5: direct and acronym questions | 18/18 |
+| hit@5: paraphrases in site jargon | 10/15 |
+| False positive (unanswerable questions that still get results) | **6/6** |
+| Historical set (`perguntas.yaml`, 8 questions) | hit@5 8/8 |
+
+Reading: search works when the question uses the standard's own terms and fails on site jargon. It **never** answers "nothing found", because the query is an OR with no threshold. The agent must therefore check the passage before citing it. Failures and proposed fixes are in [`eval/resultados.md`](eval/resultados.md).
+
+**How the questions were built:** the author wrote them by reading clauses directly in the database, without querying the search before measurement. They split into 10 direct, 15 paraphrased, 8 synonym/acronym, 4 cross-standard and 6 unanswerable. **Review:** a sample of 10 questions awaits review by an engineer (list in `eval/resultados.md`).
 
 ## How to run
 
@@ -105,12 +117,13 @@ Environment variables: `NORMAS_RAIZ` (PDF folder), `NORMAS_DB` (index), `NORMAS_
 
 ## Limitations
 
-- **The evaluation set is small:** only 8 questions, generated from clause titles. The goal is 50 to 100 real project questions. The 100% figure should not be read as general accuracy.
+- **Evaluation:** 43 questions written by someone who knows the corpus, in a narrow domain (construction, PR fire code, BIM, Toledo-PR laws). Their wording tends to sit closer to the standards than a real user's would, and there are few questions per type. The collection is not public, so the numbers cannot be reproduced by third parties (the code and the questions can).
+- **No relevance threshold:** out-of-scope questions get loosely related results (false positive 6/6).
 - **Search is lexical only (FTS5),** with no embeddings: synonyms and loose paraphrases may be missed.
 - Scanned PDFs: `ingest` runs OCR automatically with OCRmyPDF + Tesseract (por+eng) when `ocrmypdf` is installed. The Docker image ships both; outside it, install them separately. OCR copies are cached in `NORMAS_OCR` (`/data/ocr` in the container). Quality depends on the scan.
 - Metadata inference relies on reasonably consistent file names (`acervo.py` helps with that).
 
 ## Next steps
 
-- Grow `perguntas.yaml` with real questions and also report MRR.
+- Relevance threshold and domain synonyms, measured against `eval/perguntas.jsonl` before and after.
 - Hybrid search (FTS5 + embeddings) with reranking.
