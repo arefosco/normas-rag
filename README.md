@@ -1,5 +1,7 @@
 # Normas RAG: busca em normas técnicas para agentes de IA
 
+[![CI](https://github.com/arefosco/normas-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/arefosco/normas-rag/actions/workflows/ci.yml)
+
 🇧🇷 Português · [🇺🇸 English](README.en.md)
 
 ```text
@@ -60,6 +62,44 @@ Para usar o índice com um cliente MCP (por exemplo, Claude Code):
 ```
 
 Testado em dezembro de 2026: `teste`, `buscar`, `eval` e a mensagem de erro de `ingest` sem `NORMAS_RAIZ`.
+
+## Docker (servidor MCP em container)
+
+A imagem (multi-stage, `python:3.12-slim`, usuário não root, sem segredos) contém só o código e as dependências. **O índice não vai na imagem:** monte a pasta com o `normas.db` em `/data`.
+
+```bash
+docker build -t normas-rag .
+
+# servidor MCP (stdio) usando um índice já criado em ./dados/normas.db
+docker run -i --rm -v "$PWD/dados:/data:ro" normas-rag serve
+
+# criar ou atualizar o índice a partir dos PDFs (acervo só leitura em /acervo)
+docker run --rm -v "/caminho/das/normas:/acervo:ro" -v "$PWD/dados:/data" \
+  -e NORMAS_RAIZ=/acervo normas-rag ingest
+```
+
+Cliente MCP apontando para o container:
+
+```json
+{ "mcpServers": { "normas": { "command": "docker",
+  "args": ["run", "-i", "--rm", "-v", "/caminho/dados:/data:ro", "normas-rag", "serve"] } } }
+```
+
+## Desenvolvimento
+
+O `pyproject.toml` e o `uv.lock` definem as dependências usadas no CI (as mesmas do cabeçalho dos scripts, mais `pytest` e `ruff`).
+
+```bash
+make setup      # uv sync --group dev
+make lint       # ruff check + ruff format --check
+make test       # pytest: autotestes, ingest, busca, item, caso sem resultado e eval
+make eval-ci    # ingest + eval num acervo sintético, como no CI
+make docker-build docker-test
+```
+
+Os testes não usam o acervo real. Em `tests/fixtures/` há 3 documentos **fictícios** (uma "norma" em duas edições e uma "lei"), convertidos em PDF na hora do teste. O CI (GitHub Actions) roda lint, formatação, testes e a avaliação nesse acervo sintético, depois faz o build da imagem Docker e um smoke test. Esse hit@5 sintético só confirma que o pipeline funciona e **não mede a qualidade** da busca no acervo real.
+
+Variáveis de ambiente: `NORMAS_RAIZ` (pasta dos PDFs), `NORMAS_DB` (índice), `NORMAS_CATALOGO` (catálogo) e `NORMAS_PERGUNTAS` (conjunto de avaliação).
 
 ## Limitações
 

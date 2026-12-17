@@ -1,5 +1,7 @@
 # Normas RAG: technical-standards search for AI agents
 
+[![CI](https://github.com/arefosco/normas-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/arefosco/normas-rag/actions/workflows/ci.yml)
+
 [🇧🇷 Português](README.md) · 🇺🇸 English
 
 ```text
@@ -60,6 +62,44 @@ To use the index from an MCP client (for example, Claude Code):
 ```
 
 Tested in December 2026: `teste`, `buscar`, `eval`, and the error message from `ingest` without `NORMAS_RAIZ`.
+
+## Docker (MCP server in a container)
+
+The image (multi-stage, `python:3.12-slim`, non-root user, no secrets) holds only code and dependencies. **The index is not baked in:** mount the folder containing `normas.db` at `/data`.
+
+```bash
+docker build -t normas-rag .
+
+# MCP server (stdio) using an existing index at ./dados/normas.db
+docker run -i --rm -v "$PWD/dados:/data:ro" normas-rag serve
+
+# build or update the index from the PDFs (read-only collection at /acervo)
+docker run --rm -v "/path/to/standards:/acervo:ro" -v "$PWD/dados:/data" \
+  -e NORMAS_RAIZ=/acervo normas-rag ingest
+```
+
+MCP client pointing to the container:
+
+```json
+{ "mcpServers": { "normas": { "command": "docker",
+  "args": ["run", "-i", "--rm", "-v", "/path/dados:/data:ro", "normas-rag", "serve"] } } }
+```
+
+## Development
+
+`pyproject.toml` and `uv.lock` pin the dependencies used in CI (the same as the script headers, plus `pytest` and `ruff`).
+
+```bash
+make setup      # uv sync --group dev
+make lint       # ruff check + ruff format --check
+make test       # pytest: self-tests, ingest, search, clause lookup, no-result case and eval
+make eval-ci    # ingest + eval on a synthetic collection, as in CI
+make docker-build docker-test
+```
+
+Tests do not use the real collection. `tests/fixtures/` holds 3 **fictitious** documents (a "standard" in two editions and a "law"), turned into PDFs at test time. CI (GitHub Actions) runs lint, formatting, tests and the evaluation on this synthetic set, then builds the Docker image and runs a smoke test. That synthetic hit@5 only proves the pipeline works and **does not measure** search quality on the real collection.
+
+Environment variables: `NORMAS_RAIZ` (PDF folder), `NORMAS_DB` (index), `NORMAS_CATALOGO` (catalog), `NORMAS_PERGUNTAS` (evaluation set).
 
 ## Limitations
 
